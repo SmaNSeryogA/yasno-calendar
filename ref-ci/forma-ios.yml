@@ -1,0 +1,118 @@
+name: iOS сборка
+
+on:
+  push:
+    branches: [ "claude/**", "main" ]
+    paths:
+      - "Forma/**"
+      - "FormaTests/**"
+      - "Config/**"
+      - "project.yml"
+      - "scripts/ci/**"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+    inputs:
+      quick:
+        description: "Только сборка и тесты (без скриншотов и IPA)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Сборка, тесты, скриншоты, IPA
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      QUICK: ${{ contains(github.event.head_commit.message, '[quick]') || github.event.inputs.quick == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Окружение
+        run: |
+          mkdir -p logs ci-out
+          sw_vers
+          xcodebuild -version | tee ci-out/xcode.txt
+          xcrun simctl list runtimes | tee -a ci-out/xcode.txt
+
+      - name: XcodeGen
+        run: |
+          brew install xcodegen
+          xcodegen --version
+          xcodegen generate
+
+      - name: Выбор симулятора
+        id: sim
+        run: python3 scripts/ci/pick_simulator.py | tee -a "$GITHUB_OUTPUT"
+
+      - name: Сборка для симулятора
+        run: |
+          set -o pipefail
+          if ! xcodebuild build-for-testing \
+              -project Forma.xcodeproj -scheme Forma -configuration Debug \
+              -destination "id=${{ steps.sim.outputs.udid }}" \
+              -derivedDataPath build/sim \
+              CODE_SIGNING_ALLOWED=NO > logs/build-sim.log 2>&1; then
+            grep -E -A3 "error:" logs/build-sim.log | head -n 300 > ci-out/errors.txt || true
+            tail -n 120 logs/build-sim.log > ci-out/build-tail.log || true
+            cat ci-out/errors.txt
+            exit 1
+          fi
+          grep -E "warning:" logs/build-sim.log | sort -u | head -n 200 > ci-out/warnings.txt || true
+          echo "Сборка для симулятора прошла"
+
+      - name: Юнит-тесты
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild test-without-building \
+            -project Forma.xcodeproj -scheme Forma \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -derivedDataPath build/sim \
+            CODE_SIGNING_ALLOWED=NO > logs/tests.log 2>&1 \
+            && echo "passed" > ci-out/tests-status.txt \
+            || { echo "failed" > ci-out/tests-status.txt; grep -E "error:|failed|XCTAssert" logs/tests.log | head -n 120 > ci-out/tests-failures.txt; exit 1; }
+          grep -E "Executed|Test Suite .* (passed|failed)" logs/tests.log | tail -n 20 > ci-out/tests-summary.txt || true
+
+      - name: Скриншоты и видео из симулятора
+        if: env.QUICK != 'true'
+        run: |
+          bash scripts/ci/screenshots.sh "${{ steps.sim.outputs.udid }}" \
+            build/sim/Build/Products/Debug-iphonesimulator/Forma.app ci-out/screens
+
+      - name: Сборка симулятора для браузера (appetize.io)
+        if: env.QUICK != 'true'
+        run: |
+          (cd build/sim/Build/Products/Debug-iphonesimulator && zip -qry "$GITHUB_WORKSPACE/ci-out/Forma-simulator.zip" Forma.app)
+          ls -la ci-out/Forma-simulator.zip
+
+      - name: Неподписанный IPA
+        if: env.QUICK != 'true'
+        run: bash scripts/ci/unsigned_ipa.sh ci-out
+
+      - name: Артефакты
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forma-${{ github.run_number }}
+          path: |
+            ci-out
+            logs
+          retention-days: 14
+
+      - name: Результаты в ветку ci-results
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          JOB_STATUS: ${{ job.status }}
+          SIM_NAME: ${{ steps.sim.outputs.name }}
+          SIM_OS: ${{ steps.sim.outputs.os }}
+        run: bash scripts/ci/publish_results.sh
