@@ -1,0 +1,90 @@
+name: Сборка Ясно
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Окружение и XcodeGen
+        run: |
+          mkdir -p logs ci-out
+          xcodebuild -version | tee ci-out/xcode.txt
+          xcrun simctl list runtimes | tee -a ci-out/xcode.txt
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+
+      - name: Выбор симулятора
+        id: sim
+        run: python3 scripts/ci/pick_simulator.py | tee -a "$GITHUB_OUTPUT"
+
+      - name: Сборка для симулятора
+        run: |
+          xcodebuild build-for-testing -project Yasno.xcodeproj -scheme Yasno -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/sim \
+            2>&1 | tee logs/build-sim.log
+
+      - name: Юнит-тесты
+        run: |
+          xcodebuild test-without-building -project Yasno.xcodeproj -scheme Yasno -configuration Debug \
+            -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/sim \
+            -parallel-testing-enabled NO -resultBundlePath build/tests.xcresult 2>&1 | tee logs/tests.log
+
+      - name: Скриншот главного экрана
+        run: |
+          bash scripts/ci/screenshots.sh "${{ steps.sim.outputs.udid }}" \
+            build/sim/Build/Products/Debug-iphonesimulator/Yasno.app ci-out/screens
+
+      - name: IPA для установки
+        run: bash scripts/ci/unsigned_ipa.sh ci-out
+
+      - name: Сводка прогона
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+          SIM_NAME: ${{ steps.sim.outputs.name }}
+          SIM_OS: ${{ steps.sim.outputs.os }}
+        run: |
+          mkdir -p ci-out
+          {
+            echo "Коммит $GITHUB_SHA"
+            echo "Статус $JOB_STATUS"
+            echo "Симулятор $SIM_NAME, iOS $SIM_OS"
+          } > ci-out/summary.txt
+          for log in logs/*.log; do
+            [[ -f "$log" ]] && tail -n 160 "$log" > "ci-out/tail-$(basename "$log")"
+          done
+          grep -h 'warning:' logs/*.log | sort -u > ci-out/warnings.txt || true
+
+      - name: Артефакты
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yasno-${{ github.run_number }}
+          path: |
+            ci-out
+            logs
+          retention-days: 14
+
+      - name: Публикация в ci-results
+        if: ${{ !cancelled() }}
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: bash scripts/ci/publish_results.sh

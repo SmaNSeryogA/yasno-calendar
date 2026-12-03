@@ -1,0 +1,64 @@
+import SwiftUI
+import WidgetKit
+
+@main
+struct TodayWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: "YasnoToday", provider: TodayProvider()) { entry in
+            TodayWidgetView(entry: entry)
+                .environment(\.locale, CalendarStyle.russian)
+                .containerBackground(.background, for: .widget)
+        }
+        .configurationDisplayName("Сегодня")
+        .description("Ближайшие события из ваших календарей.")
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryRectangular])
+    }
+}
+
+private struct TodayWidgetView: View {
+    let entry: TodayEntry
+    @Environment(\.widgetFamily) private var family
+
+    private var onLockScreen: Bool { family == .accessoryRectangular }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: onLockScreen ? 1 : 5) {
+            Text(entry.date.formatted(.dateTime.locale(CalendarStyle.russian).weekday(.wide).day().month(.abbreviated)))
+                .font(onLockScreen ? .caption.bold() : .headline)
+                .foregroundStyle(onLockScreen ? Color.primary : CalendarStyle.accent)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+            switch entry.content {
+            case .openApp:
+                Text("Откройте Ясно, чтобы показать события")
+                    .font(.caption)
+            case .noContainer:
+                Text("Нет доступа к общей папке")
+                    .font(.caption)
+            case let .snapshot(snapshot, direct):
+                let events = Array(snapshot.upcoming(at: entry.date).prefix(onLockScreen ? 1 : 3))
+                if events.isEmpty {
+                    Text("Ближайших событий нет").font(.caption)
+                }
+                ForEach(events.indices, id: \.self) { index in
+                    let event = events[index]
+                    HStack(spacing: 4) {
+                        if !onLockScreen {
+                            Circle().fill(CalendarStyle.color(event.colorHex)).frame(width: 6, height: 6)
+                        }
+                        Text(event.allDay ? "Весь день" : CalendarStyle.time(event.start))
+                            .foregroundStyle(.secondary)
+                        Text(event.title)
+                    }
+                    .font(.caption)
+                    .lineLimit(1)
+                    .privacySensitive()
+                }
+                if direct {
+                    Text("прямое чтение").font(.caption2).foregroundStyle(.secondary)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+    }
+}

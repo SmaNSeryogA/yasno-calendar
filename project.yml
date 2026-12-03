@@ -1,0 +1,54 @@
+name: Yasno
+options:
+  developmentLanguage: ru
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Yasno:
+    type: application
+    platform: iOS
+    sources: [Yasno, Shared]
+    settings:
+      base:
+        PRODUCT_NAME: Yasno
+        PRODUCT_BUNDLE_IDENTIFIER: ru.yasno.calendar
+        INFOPLIST_FILE: Config/Yasno-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/Yasno.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: YasnoWidget
+        embed: true
+  YasnoWidget:
+    type: app-extension
+    platform: iOS
+    sources: [YasnoWidget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.yasno.calendar.widget
+        INFOPLIST_FILE: Config/YasnoWidget-Info.plist
+        CODE_SIGN_ENTITLEMENTS: Config/YasnoWidget.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+  YasnoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [YasnoTests, Shared/TodaySnapshot.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.yasno.calendar.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Yasno:
+    build:
+      targets:
+        Yasno: all
+        YasnoWidget: all
+    test:
+      targets: [YasnoTests]
