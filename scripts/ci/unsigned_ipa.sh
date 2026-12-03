@@ -25,7 +25,7 @@ sign_bundle() {
     local bundle="$1" rights="$2"
     codesign --force --sign - --timestamp=none --entitlements "$rights" "$bundle"
     codesign --verify --strict "$bundle"
-    codesign --display --entitlements - "$bundle" > "$stage/signed.plist"
+    codesign --display --xml --entitlements - "$bundle" > "$stage/signed.plist"
     local group
     group=$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups:0' "$stage/signed.plist")
     if [[ "$group" != "group.ru.yasno.calendar" ]]; then
