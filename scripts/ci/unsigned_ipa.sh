@@ -37,6 +37,20 @@ sign_bundle "$widget" Config/YasnoWidget.entitlements
 sign_bundle "$app" Config/Yasno.entitlements
 (cd "$stage" && zip -qry Yasno-unsigned.ipa Payload)
 unzip -tq "$stage/Yasno-unsigned.ipa"
+# Вариант без App Group: для подписчиков на самом iPhone (ESign/Feather/Scarlet),
+# чей профиль не содержит групп. Виджет тогда читает календарь сам.
+simple="$stage/simple"
+mkdir -p "$simple"
+cp -R "$stage/Payload" "$simple/"
+codesign --force --sign - --timestamp=none "$simple/Payload/Yasno.app/PlugIns/YasnoWidget.appex"
+codesign --force --sign - --timestamp=none "$simple/Payload/Yasno.app"
+codesign --verify --strict "$simple/Payload/Yasno.app"
+if codesign --display --xml --entitlements - "$simple/Payload/Yasno.app" 2>/dev/null | grep -q application-groups; then
+    echo 'В упрощённом варианте осталась App Group' >&2; exit 1
+fi
+(cd "$simple" && zip -qry Yasno-simple.ipa Payload)
+unzip -tq "$simple/Yasno-simple.ipa"
+mv "$simple/Yasno-simple.ipa" "$out/"
 cp Config/{Yasno,YasnoWidget}.entitlements "$out/"
 mv "$stage/Yasno-unsigned.ipa" "$out/"
 ls -lh "$out/Yasno-unsigned.ipa"
