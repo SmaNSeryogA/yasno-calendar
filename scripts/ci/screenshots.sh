@@ -23,7 +23,7 @@ capture() {
     local result="$work/$name.xcresult" files="$work/$name"
     xcodebuild test-without-building -project Yasno.xcodeproj -scheme Yasno -configuration Debug \
         -destination "id=$udid" -derivedDataPath build/sim -parallel-testing-enabled NO \
-        -test-iterations 1 -only-testing:"YasnoUITests/CalendarScreenTests/$method" \
+        -only-testing:"YasnoUITests/CalendarScreenTests/$method" \
         -resultBundlePath "$result" 2>&1 | tee "logs/screens-$name.log"
     xcrun xcresulttool export attachments --path "$result" --output-path "$files"
     python3 scripts/ci/collect_screens.py "$files" "$out" "$@"
