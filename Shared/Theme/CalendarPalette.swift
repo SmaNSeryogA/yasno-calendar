@@ -14,6 +14,12 @@ struct ThemeRGB: Hashable {
          Double(value & 255) / 255)
     }
 
+    func squaredDistance(to other: ThemeRGB) -> Double {
+        let (r, g, b) = channels
+        let (otherR, otherG, otherB) = other.channels
+        return (r - otherR) * (r - otherR) + (g - otherG) * (g - otherG) + (b - otherB) * (b - otherB)
+    }
+
     var color: Color {
         let (red, green, blue) = channels
         return Color(.sRGB, red: red, green: green, blue: blue, opacity: 1)
@@ -61,6 +67,18 @@ struct PaletteColors {
         self.accent = ThemeRGB(accent)
         self.onAccent = ThemeRGB(onAccent)
         self.calendarColors = chips.map { CalendarChipColors(fill: ThemeRGB($0.0), text: ThemeRGB($0.1)) }
+    }
+
+    // Один и тот же цвет EventKit занимает один слот при смене темы.
+    private static let reference = CalendarPalette.graphite.light
+
+    func chip(for calendarHex: String) -> CalendarChipColors {
+        guard let value = UInt32(calendarHex.dropFirst(), radix: 16) else { return self[.personal] }
+        let source = ThemeRGB(value)
+        let closest = CalendarColorSlot.allCases.min {
+            source.squaredDistance(to: Self.reference[$0].fill) < source.squaredDistance(to: Self.reference[$1].fill)
+        }
+        return self[closest ?? .personal]
     }
 
     subscript(slot: CalendarColorSlot) -> CalendarChipColors {

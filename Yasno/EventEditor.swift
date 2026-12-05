@@ -9,13 +9,15 @@ private func alarmLabel(_ offset: TimeInterval) -> String {
 }
 
 struct EventEditor: View {
+    @Environment(\.yasnoColors) private var colors
     @ObservedObject var model: CalendarModel
     @State private var form: EventFormState
     let didSave: () -> Void
     @FocusState private var titleFocused: Bool
     @State private var choosingScope = false
     @Environment(\.dismiss) private var dismiss
-    private let layout = CalendarLayout()
+    @Environment(\.calendar) private var calendar
+    private var layout: CalendarLayout { CalendarLayout(calendar: calendar) }
     private let offsets: [TimeInterval] = [0, -300, -900, -1800, -3600, -7200, -86400, -172800, -604800]
 
     init(model: CalendarModel, draft: EventDraft, original: CalendarEvent?, didSave: @escaping () -> Void) {
@@ -35,6 +37,7 @@ struct EventEditor: View {
                     DatePicker("Конец", selection: endSelection, in: form.draft.start...,
                                displayedComponents: form.draft.allDay ? [.date] : [.date, .hourAndMinute])
                 }
+                .listRowBackground(colors.surface.color)
                 Section {
                     Picker("Календарь", selection: $form.draft.calendarID) {
                         ForEach(model.calendars.filter(\.writable)) { calendar in
@@ -50,14 +53,20 @@ struct EventEditor: View {
                         }
                     }
                 }
+                .listRowBackground(colors.surface.color)
                 Section("Напоминания") { reminders }
+                    .listRowBackground(colors.surface.color)
                 Section {
                     TextField("Место", text: $form.draft.location)
                     TextField("Ссылка", text: $form.draft.link)
                         .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
                     TextField("Заметка", text: $form.draft.notes, axis: .vertical).lineLimit(2...8)
                 }
+                .listRowBackground(colors.surface.color)
             }
+            .scrollContentBackground(.hidden)
+            .background(colors.background.color)
+            .foregroundStyle(colors.text.color)
             .navigationTitle(form.original == nil ? "Новое событие" : "Правка события")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -150,6 +159,7 @@ struct EventEditor: View {
 }
 
 struct EventDetails: View {
+    @Environment(\.yasnoColors) private var colors
     @ObservedObject var model: CalendarModel
     let event: CalendarEvent
     let complete: () -> Void
@@ -183,9 +193,12 @@ struct EventDetails: View {
                             if !draft.notes.isEmpty { Text(draft.notes).textSelection(.enabled) }
                             if !draft.link.isEmpty { LabeledContent("Ссылка", value: draft.link).textSelection(.enabled) }
                         }
+                        .listRowBackground(colors.surface.color)
                         if item.calendar.writable {
                             Button("Изменить событие") { editing = item }
+                                .listRowBackground(colors.surface.color)
                             Button("Удалить событие", role: .destructive) { confirming = true }
+                                .listRowBackground(colors.surface.color)
                                 .confirmationDialog("Удалить событие?", isPresented: $confirming, titleVisibility: .visible) {
                                     Button(item.recurring ? "Только это" : "Удалить", role: .destructive) { remove(item, scope: .occurrence) }
                                     if item.recurring {
@@ -199,6 +212,9 @@ struct EventDetails: View {
                     ContentUnavailableView("Событие больше не доступно", systemImage: "calendar")
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background(colors.background.color)
+            .foregroundStyle(colors.text.color)
             .navigationTitle("Событие").navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("Закрыть") { dismiss() } }
             .sheet(item: $editing) { item in

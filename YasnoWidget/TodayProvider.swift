@@ -10,13 +10,14 @@ struct TodayProvider: TimelineProvider {
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
         let now = Date()
-        completion(context.isPreview ? .example(at: now) : load(at: now))
+        completion(context.isPreview ? .example(at: now) : load(at: now, snapshot: todaySnapshot(on: now)))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
         let now = Date()
         let midnight = layout.day(now, plus: 1)
-        let first = load(at: now)
+        let snapshot = todaySnapshot(on: now)
+        let first = load(at: now, snapshot: snapshot)
         let events = first.events ?? []
         var changes = kind.needsNearest || kind == .today ? layout.timelineDates(from: now, events: events) : [now]
         if kind == .ring {
@@ -42,11 +43,12 @@ struct TodayProvider: TimelineProvider {
             entries.append(load(at: midnight))
         }
         let nextChange = scheduled.dropFirst(boundaries.count).first ?? midnight
-        let refresh = min(nextChange, now.addingTimeInterval(30 * 60))
+        let reloadBy = (snapshot?.writtenAt ?? now).addingTimeInterval(kind == .today ? 15 * 60 : 30 * 60)
+        let refresh = min(nextChange, reloadBy)
         completion(Timeline(entries: entries, policy: .after(refresh)))
     }
 
-    private func load(at date: Date) -> TodayEntry {
+    private func load(at date: Date, snapshot: TodaySnapshot? = nil) -> TodayEntry {
         let page = WidgetPageIntent.page(for: kind, at: date, layout: layout)
         let midnight = layout.day(date, plus: 1)
         func read(_ dates: [Date], lookAhead: Bool = false) -> [TodayEvent]? {
@@ -73,13 +75,14 @@ struct TodayProvider: TimelineProvider {
         case .week: events = read(layout.week(date))
         case .agenda: events = read([page, layout.day(page, plus: 1)])
         case .next, .ring, .nearest: events = read([date, midnight], lookAhead: true)
-        case .today: events = snapshotEvents(on: date) ?? read([date])
+        case .today: events = snapshot?.events ?? read([date])
         case .date: events = WidgetEventReader.hasAccess ? [] : nil
         }
         return TodayEntry(date: date, page: page, events: events, monthEvents: grid)
     }
 
-    private func snapshotEvents(on date: Date) -> [TodayEvent]? {
+    private func todaySnapshot(on date: Date) -> TodaySnapshot? {
+        guard kind == .today else { return nil }
         let status = EKEventStore.authorizationStatus(for: .event)
         guard status == .fullAccess || status == .notDetermined,
               let url = SnapshotFile.url, FileManager.default.fileExists(atPath: url.path) else { return nil }
@@ -87,7 +90,7 @@ struct TodayProvider: TimelineProvider {
             let snapshot = try SnapshotFile.read(at: url)
             guard layout.calendar.isDate(snapshot.date, inSameDayAs: date),
                   (0..<900).contains(date.timeIntervalSince(snapshot.writtenAt)) else { return nil }
-            return snapshot.events
+            return snapshot
         } catch {
             CalendarLog.error("Чтение снимка виджета", error)
             return nil

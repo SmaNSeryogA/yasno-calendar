@@ -14,8 +14,13 @@ final class EventKitStorage: CalendarStorage {
     }
 
     func events(in interval: DateInterval) -> [CalendarEvent] {
-        let predicate = store.predicateForEvents(withStart: interval.start, end: interval.end, calendars: nil)
-        return store.events(matching: predicate).map(record).filter { $0.overlaps(interval) }.sorted {
+        events(in: interval, calendar: .current, hideDuplicateHolidays: false)
+    }
+
+    func events(in interval: DateInterval, calendar: Calendar, hideDuplicateHolidays: Bool) -> [CalendarEvent] {
+        let matches = CalendarSource.matchingEvents(from: store, in: interval, calendar: calendar,
+                                                   hideDuplicateHolidays: hideDuplicateHolidays)
+        return matches.map(record).sorted {
             if $0.draft.allDay != $1.draft.allDay { return $0.draft.allDay }
             if $0.draft.start != $1.draft.start { return $0.draft.start < $1.draft.start }
             return $0.id.item < $1.id.item

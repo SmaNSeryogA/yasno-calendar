@@ -13,6 +13,22 @@ final class CalendarScreenTests: XCTestCase {
         app.launch()
     }
 
+    func testNavigationAndSettings() {
+        let tabs = app.tabBars.buttons
+        XCTAssertTrue(tabs["Календарь"].waitForExistence(timeout: 15))
+        for title in ["Задачи", "Отсчёты"] {
+            tabs[title].tap()
+            XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10))
+        }
+        tabs["Календарь"].tap()
+        XCTAssertFalse(app.staticTexts["Общая папка"].exists)
+        app.buttons["Настройки"].tap()
+        XCTAssertTrue(app.navigationBars["Настройки"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Палитра"].exists)
+        app.buttons["Готово"].tap()
+        XCTAssertTrue(tabs["Календарь"].waitForExistence(timeout: 10))
+    }
+
     func testLightScreens() { captureCalendar(appearance: "light") }
     func testDarkScreens() { captureCalendar(appearance: "dark") }
 

@@ -13,6 +13,10 @@ enum CalendarMode: String, CaseIterable {
 struct CalendarLayout {
     var calendar: Calendar
 
+    init(calendar: Calendar) {
+        self.calendar = calendar
+    }
+
     init(timeZone: TimeZone = .autoupdatingCurrent) {
         var calendar = Calendar(identifier: .gregorian)
         calendar.locale = Locale(identifier: "ru_RU")

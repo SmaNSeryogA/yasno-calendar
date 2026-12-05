@@ -25,6 +25,15 @@ final class CalendarCoreTests: XCTestCase {
         XCTAssertEqual(layout.calendar.component(.day, from: days[41]), 10)
     }
 
+    func testMonthAndWeekUseTheSelectedFirstWeekday() {
+        var calendar = layout.calendar
+        calendar.firstWeekday = 1
+        let sundayFirst = CalendarLayout(calendar: calendar)
+        XCTAssertEqual(sundayFirst.days(for: sunday, mode: .week, count: 7).first, sunday)
+        let month = sundayFirst.days(for: sunday, mode: .month, count: 7)
+        XCTAssertEqual(month.prefix(7).map { calendar.component(.weekday, from: $0) }, [1, 2, 3, 4, 5, 6, 7])
+    }
+
     func testWeekLengthsAndZoomBoundaries() {
         for count in [7, 5, 3] {
             let days = layout.days(for: sunday, mode: .week, count: count)

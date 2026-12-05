@@ -41,11 +41,12 @@ jobs:
             -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/sim \
             2>&1 | tee logs/build-sim.log
 
-      - name: Юнит-тесты
+      - name: Юнит-тесты и переходы между экранами
         run: |
           xcodebuild test-without-building -project Yasno.xcodeproj -scheme Yasno -configuration Debug \
             -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build/sim \
-            -only-testing:YasnoTests -parallel-testing-enabled NO -resultBundlePath build/tests.xcresult 2>&1 | tee logs/tests.log
+            -only-testing:YasnoTests -only-testing:YasnoUITests/CalendarScreenTests/testNavigationAndSettings \
+            -parallel-testing-enabled NO -resultBundlePath build/tests.xcresult 2>&1 | tee logs/tests.log
 
       - name: Скриншоты календаря и формы
         run: |

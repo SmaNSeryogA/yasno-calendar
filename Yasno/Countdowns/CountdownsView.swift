@@ -3,6 +3,7 @@ import SwiftUI
 
 @MainActor
 struct CountdownsView: View {
+    @EnvironmentObject private var settings: ThemeStore
     @State private var status = EKEventStore.authorizationStatus(for: .event)
     @State private var cards: [CountdownOccurrence] = []
     @State private var asOf = Date()
@@ -62,6 +63,7 @@ struct CountdownsView: View {
         .sheet(isPresented: $presenting) {
             CountdownForm { revision += 1 }
         }
+        .onChange(of: status) { _, _ in settings.refreshDigests() }
         .onChange(of: archive) { _, _ in
             loaded = false
             revision += 1

@@ -34,11 +34,15 @@ private struct CalendarWidgetContainer: View {
 }
 
 struct WidgetPaletteBackground: ViewModifier {
-    var overlay: Color = .clear
+    let overlay: Color
     @Environment(\.widgetFamily) private var family
     @Environment(\.widgetRenderingMode) private var renderingMode
     @Environment(\.colorScheme) private var scheme
     @Environment(\.showsWidgetContainerBackground) private var showsBackground
+
+    init(overlay: Color = .clear) {
+        self.overlay = overlay
+    }
 
     func body(content: Content) -> some View {
         let home = family == .systemSmall || family == .systemMedium || family == .systemLarge

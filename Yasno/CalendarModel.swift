@@ -29,69 +29,61 @@ final class CalendarModel: ObservableObject {
     @Published private(set) var calendars: [EventCalendar] = []
     @Published private(set) var hasContainer = false
     @Published private(set) var writtenAt: Date?
-    @Published private(set) var issue: String?
+    @Published private(set) var accessIssue: String?
+    @Published private(set) var storageIssue: String?
+    var issue: String? { accessIssue ?? storageIssue }
     @Published private(set) var requesting = false
 
-    var accessDescription: String {
-        switch status {
-        case .fullAccess: return "Полный доступ"
-        case .writeOnly: return "Только запись"
-        case .restricted: return "Ограничен системой"
-        case .denied: return "Запрещён"
-        case .notDetermined: return "Ещё не запрошен"
-        default: return "Неизвестен"
-        }
-    }
-
-    func requestAccess(days: [Date]) async {
+    func requestAccess(days: [Date], calendar: Calendar, hideDuplicateHolidays: Bool) async {
         guard !requesting else { return }
         requesting = true
         defer { requesting = false }
         do {
             _ = try await source.store.requestFullAccessToEvents()
-            refresh(days: days)
+            refresh(days: days, calendar: calendar, hideDuplicateHolidays: hideDuplicateHolidays)
         } catch {
             CalendarLog.error("Запрос доступа", error)
-            refresh(days: days)
-            issue = "Не удалось запросить полный доступ. Проверьте настройки календаря."
+            refresh(days: days, calendar: calendar, hideDuplicateHolidays: hideDuplicateHolidays)
+            accessIssue = "Не удалось запросить полный доступ. Проверьте настройки календаря."
         }
     }
 
-    func load(days: [Date]) {
+    func load(days: [Date], calendar: Calendar, hideDuplicateHolidays: Bool) {
         guard status == .fullAccess, let first = days.first, let last = days.last else {
             byDay = [:]
             return
         }
-        let layout = CalendarLayout()
-        let events = source.events(in: DateInterval(start: first, end: layout.dayInterval(last).end))
+        let layout = CalendarLayout(calendar: calendar)
+        let interval = DateInterval(start: first, end: layout.dayInterval(last).end)
+        let events = source.events(in: interval, calendar: calendar, hideDuplicateHolidays: hideDuplicateHolidays)
         byDay = Dictionary(uniqueKeysWithValues: days.map { day in
             let interval = layout.dayInterval(day)
             return (day, events.filter { $0.overlaps(interval) })
         })
     }
 
-    func newDraft(on date: Date) -> EventDraft {
-        let layout = CalendarLayout()
-        let start = layout.calendar.date(bySettingHour: 9, minute: 0, second: 0, of: date) ?? date
+    func newDraft(on date: Date, calendar: Calendar) -> EventDraft {
+        let start = calendar.date(bySettingHour: 9, minute: 0, second: 0, of: date) ?? date
         let calendarID = source.store.defaultCalendarForNewEvents?.calendarIdentifier
         let writable = calendars.filter(\.writable)
         return EventDraft(start: start, end: start.addingTimeInterval(3600),
                           calendarID: writable.first(where: { $0.id == calendarID })?.id ?? writable.first?.id ?? "")
     }
 
-    func refresh(days: [Date]) {
+    func refresh(days: [Date], calendar: Calendar, hideDuplicateHolidays: Bool) {
         status = EKEventStore.authorizationStatus(for: .event)
-        issue = nil
+        accessIssue = nil
+        storageIssue = nil
         #if DEBUG && targetEnvironment(simulator)
         do {
             try prepareSimulatorCalendar()
         } catch {
             CalendarLog.error("Создание календаря для UI-теста", error)
-            issue = "Не удалось создать календарь на симуляторе."
+            storageIssue = "Не удалось создать календарь на симуляторе."
         }
         #endif
         calendars = status == .fullAccess ? source.calendars : []
-        load(days: days)
+        load(days: days, calendar: calendar, hideDuplicateHolidays: hideDuplicateHolidays)
         let url = SnapshotFile.url
         hasContainer = url != nil
         defer { WidgetCenter.shared.reloadAllTimelines() }
@@ -101,7 +93,8 @@ final class CalendarModel: ObservableObject {
         }
         do {
             if status == .fullAccess {
-                let snapshot = CalendarSource.snapshot(from: source.store, at: Date())
+                let snapshot = CalendarSource.snapshot(from: source.store, at: Date(), calendar: calendar,
+                                                       hideDuplicateHolidays: hideDuplicateHolidays)
                 try snapshot.encoded().write(to: url, options: .atomic)
                 writtenAt = snapshot.writtenAt
             } else {
@@ -111,7 +104,7 @@ final class CalendarModel: ObservableObject {
         } catch {
             CalendarLog.error("Обновление снимка виджета", error)
             writtenAt = nil
-            issue = "Не удалось обновить файл виджета."
+            storageIssue = "Не удалось обновить файл виджета."
         }
     }
 }

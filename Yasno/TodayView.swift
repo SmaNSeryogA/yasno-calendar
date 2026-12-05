@@ -27,7 +27,11 @@ struct TodayView: View {
     @State private var weekLength = 7
     @State private var sheet: CalendarSheet?
     @State private var expanded = false
-    private let layout = CalendarLayout()
+    @Environment(\.calendar) private var calendar
+    @Environment(\.yasnoColors) private var colors
+    @EnvironmentObject private var settings: ThemeStore
+
+    private var layout: CalendarLayout { CalendarLayout(calendar: calendar) }
 
     private var days: [Date] { layout.days(for: selected, mode: mode, count: weekLength) }
     private var agenda: [CalendarEvent] { model.byDay[selected] ?? [] }
@@ -67,7 +71,7 @@ struct TodayView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(heading).font(.title.bold()).accessibilityAddTraits(.isHeader)
-                        Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                        Text(subtitle).font(.subheadline).foregroundStyle(colors.secondaryText.color)
                     }
                     Spacer(minLength: 0)
                     IconAction(label: "Назад", icon: "chevron.left") { move(-1) }
@@ -83,7 +87,7 @@ struct TodayView: View {
                                 Text(count == 5 ? "5 дней" : count == 7 ? "7 дней" : "3 дня")
                                     .font(.subheadline.weight(weekLength == count ? .bold : .regular))
                                     .frame(minWidth: 64, minHeight: 44).contentShape(Rectangle())
-                                    .background(weekLength == count ? CalendarStyle.accent.opacity(0.12) : .clear, in: Capsule())
+                                    .background(weekLength == count ? colors.accent.color.opacity(0.12) : .clear, in: Capsule())
                             }
                             .accessibilityAddTraits(weekLength == count ? .isSelected : [])
                         }
@@ -102,8 +106,8 @@ struct TodayView: View {
                         Button { changeMode(item) } label: {
                             Text(item.rawValue).font(.subheadline.weight(.semibold))
                                 .frame(maxWidth: .infinity, minHeight: 44)
-                                .background(mode == item ? CalendarStyle.accent : .clear, in: Capsule())
-                                .foregroundStyle(mode == item ? CalendarStyle.onAccent : .primary)
+                                .background(mode == item ? colors.accent.color : .clear, in: Capsule())
+                                .foregroundStyle(mode == item ? colors.onAccent.color : colors.text.color)
                         }
                         .accessibilityAddTraits(mode == item ? .isSelected : [])
                     }
@@ -112,28 +116,43 @@ struct TodayView: View {
         }
         .padding(.horizontal, 12).padding(.bottom, 4)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .background(CalendarStyle.canvas.ignoresSafeArea())
+        .foregroundStyle(colors.text.color)
+        .background(colors.background.color.ignoresSafeArea())
         .sheet(item: $sheet) { route in
             switch route {
-            case .settings: CalendarSettings(model: model)
+            case .settings:
+                NavigationStack {
+                    YasnoSettingsView {
+                        YasnoAboutView(status: model.status, hasContainer: model.hasContainer,
+                                       writtenAt: model.writtenAt, issue: model.issue)
+                    }
+                    .toolbar { Button("Готово") { sheet = nil } }
+                }
             case .new(let day):
-                EventEditor(model: model, draft: model.newDraft(on: day), original: nil) {
-                    model.refresh(days: days)
+                EventEditor(model: model, draft: model.newDraft(on: day, calendar: calendar), original: nil) {
+                    refreshCalendar()
                     sheet = nil
                 }
             case .event(let event):
                 EventDetails(model: model, event: event) {
-                    model.refresh(days: days)
+                    refreshCalendar()
                     sheet = nil
                 }
             }
         }
-        .onChange(of: days) { _, days in model.load(days: days) }
+        .onChange(of: days) { _, days in
+            model.load(days: days, calendar: calendar, hideDuplicateHolidays: settings.hideDuplicateHolidays)
+        }
+        .onChange(of: settings.hideDuplicateHolidays) { _, _ in refreshCalendar() }
+        .onChange(of: calendar.firstWeekday) { _, _ in
+            if mode == .week && !days.contains(selected) { selected = days[0] }
+        }
+        .onChange(of: model.status) { _, _ in settings.refreshDigests() }
         .onChange(of: phase, initial: true) { _, phase in
             if phase == .active { refreshDate() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in
-            if phase == .active { model.refresh(days: days) }
+            if phase == .active { refreshCalendar() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in refreshDate() }
     }
@@ -159,7 +178,7 @@ struct TodayView: View {
                                     Text(selected == today ? "Сегодня" : selected.formatted(.dateTime.locale(CalendarStyle.russian).day().month(.wide)))
                                         .font(.title3.bold())
                                     Spacer()
-                                    Text("\(agenda.count)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                                    Text("\(agenda.count)").font(.subheadline.monospacedDigit()).foregroundStyle(colors.secondaryText.color)
                                     Image(systemName: expanded ? "chevron.down" : "chevron.up").font(.caption)
                                 }
                             }.frame(minHeight: 44).contentShape(Rectangle())
@@ -172,7 +191,7 @@ struct TodayView: View {
                             }
                         })
                         if agenda.isEmpty {
-                            Text("Событий нет").font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 6)
+                            Text("Событий нет").font(.subheadline).foregroundStyle(colors.secondaryText.color).padding(.vertical, 6)
                         }
                         ForEach(expanded ? agenda : Array(agenda.prefix(2))) { item in
                             AgendaRow(event: item) { sheet = .event($0) }
@@ -191,14 +210,19 @@ struct TodayView: View {
                 Text("Доступ к календарю").font(.largeTitle.bold())
                 if CalendarAccess(model.status) == .request {
                     Text("Разрешите полный доступ, чтобы видеть свои планы и сохранять события в календарях iPhone.")
-                    Button("Разрешить доступ к календарю") { Task { await model.requestAccess(days: days) } }
+                    Button("Разрешить доступ к календарю") {
+                        Task {
+                            await model.requestAccess(days: days, calendar: calendar,
+                                                      hideDuplicateHolidays: settings.hideDuplicateHolidays)
+                        }
+                    }
                         .buttonStyle(.borderedProminent).controlSize(.large).disabled(model.requesting)
                     if model.status == .writeOnly { settingsButton }
                 } else {
                     Text("Чтобы видеть и менять события, включите полный доступ к календарям для «Ясно» в настройках iPhone.")
                     settingsButton
                 }
-                if let issue = model.issue { Text(issue).font(.footnote) }
+                if let issue = model.accessIssue { Text(issue).font(.footnote) }
             }.frame(maxWidth: .infinity, alignment: .leading).padding(.vertical)
         }
     }
@@ -209,11 +233,15 @@ struct TodayView: View {
         }.buttonStyle(.borderedProminent).controlSize(.large)
     }
 
+    private func refreshCalendar() {
+        model.refresh(days: days, calendar: calendar, hideDuplicateHolidays: settings.hideDuplicateHolidays)
+    }
+
     private func refreshDate() {
         let now = layout.calendar.startOfDay(for: Date())
         if selected == today { selected = now }
         today = now
-        model.refresh(days: days)
+        refreshCalendar()
     }
 
     private func toggleAgenda() {
@@ -234,28 +262,6 @@ struct TodayView: View {
         } else {
             let stride = mode == .week ? (weekLength == 3 ? 3 : 7) : 1
             selected = layout.adding(direction * stride, to: selected)
-        }
-    }
-}
-
-struct CalendarSettings: View {
-    @ObservedObject var model: CalendarModel
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        NavigationStack {
-            List {
-                NavigationLink("О приложении") {
-                    List {
-                        LabeledContent("Доступ к календарю", value: model.accessDescription)
-                        LabeledContent("Общая папка", value: model.hasContainer ? "Доступна" : "Недоступна")
-                        LabeledContent("Последняя запись", value: model.writtenAt.map { CalendarStyle.time($0) } ?? "Нет снимка")
-                        if let issue = model.issue { Text(issue) }
-                    }.navigationTitle("О приложении")
-                }
-            }
-            .navigationTitle("Настройки")
-            .toolbar { Button("Готово") { dismiss() } }
         }
     }
 }

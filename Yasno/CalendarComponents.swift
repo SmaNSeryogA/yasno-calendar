@@ -28,19 +28,20 @@ struct IconAction: View {
 }
 
 struct AgendaRow: View {
+    @Environment(\.yasnoColors) private var colors
     let event: CalendarEvent
     let open: (CalendarEvent) -> Void
 
     var body: some View {
         Button { open(event) } label: {
             HStack(spacing: 12) {
-                Capsule().fill(CalendarStyle.color(event.calendar.colorHex)).frame(width: 4, height: 34)
+                Capsule().fill(colors.chip(for: event.calendar.colorHex).fill.color).frame(width: 4, height: 34)
                 Text(event.draft.allDay ? "Весь день" : CalendarStyle.time(event.draft.start))
                     .font(.subheadline.monospacedDigit())
                 VStack(alignment: .leading, spacing: 3) {
                     Text(event.title).font(.headline)
                     Text([event.calendar.title, event.draft.location].filter { !$0.isEmpty }.joined(separator: " · "))
-                        .foregroundStyle(.secondary).font(.caption)
+                        .foregroundStyle(colors.secondaryText.color).font(.caption)
                 }
                 Spacer()
             }
@@ -58,7 +59,8 @@ struct MonthGrid: View {
     let open: (CalendarEvent) -> Void
     let select: (Date) -> Void
     let create: (Date) -> Void
-    let layout = CalendarLayout()
+    @Environment(\.calendar) private var calendar
+    @Environment(\.yasnoColors) private var colors
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -69,22 +71,25 @@ struct MonthGrid: View {
         }
         let extra = max(0, availableHeight - 32 - weekHeights.reduce(0, +)) / 6
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(minimum: 44), spacing: 0), count: 7), spacing: 0) {
-            ForEach(["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], id: \.self) {
-                Text($0).font(.caption.weight(.semibold)).foregroundStyle(.secondary).padding(.vertical, 5)
+            ForEach(days.prefix(7), id: \.self) { day in
+                Text(day.formatted(.dateTime.locale(CalendarStyle.russian).weekday(.abbreviated)).capitalized)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(colors.secondaryText.color)
+                    .padding(.vertical, 5)
             }
             ForEach(days.indices, id: \.self) { index in
                 cell(days[index], rowHeight: weekHeights[index / 7] + extra)
             }
         }
-        .background(CalendarStyle.card, in: RoundedRectangle(cornerRadius: 16))
+        .background(colors.surface.color, in: RoundedRectangle(cornerRadius: 16))
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     private func cell(_ day: Date, rowHeight: CGFloat) -> some View {
-        let today = layout.calendar.isDateInToday(day)
-        let chosen = layout.calendar.isDate(day, inSameDayAs: selected)
-        let current = layout.calendar.isDate(day, equalTo: selected, toGranularity: .month)
-        let weekend = layout.calendar.isDateInWeekend(day)
+        let today = calendar.isDateInToday(day)
+        let chosen = calendar.isDate(day, inSameDayAs: selected)
+        let current = calendar.isDate(day, equalTo: selected, toGranularity: .month)
+        let weekend = calendar.isDateInWeekend(day)
         let items = events[day] ?? []
         let visible = max(1, Int((rowHeight - 44) / 44))
         let label = day.formatted(.dateTime.locale(CalendarStyle.russian).weekday(.wide).day().month(.wide))
@@ -93,12 +98,12 @@ struct MonthGrid: View {
                 HStack(spacing: 1) {
                     Text(day.formatted(.dateTime.day()))
                         .font(.subheadline.weight(chosen || today ? .bold : .medium))
-                        .foregroundStyle(today ? CalendarStyle.onAccent : (current && !weekend ? Color.primary : .secondary))
+                        .foregroundStyle(today ? colors.onAccent.color : (current && !weekend ? colors.text.color : colors.secondaryText.color))
                         .padding(4)
-                        .background { if today { Circle().fill(CalendarStyle.accent) } }
-                        .overlay { if chosen && !today { Circle().strokeBorder(CalendarStyle.accent) } }
+                        .background { if today { Circle().fill(colors.accent.color) } }
+                        .overlay { if chosen && !today { Circle().strokeBorder(colors.accent.color) } }
                     if items.count > visible {
-                        Text("+\(items.count - visible)").font(.caption2).foregroundStyle(.secondary)
+                        Text("+\(items.count - visible)").font(.caption2).foregroundStyle(colors.secondaryText.color)
                     }
                 }
                 .frame(maxWidth: .infinity, minHeight: items.isEmpty ? rowHeight : 44)
@@ -108,10 +113,12 @@ struct MonthGrid: View {
             .accessibilityValue("Событий: \(items.count)")
             .accessibilityAction(named: Text("Создать событие")) { create(day) }
             ForEach(items.prefix(visible)) { event in
+                let chip = colors.chip(for: event.calendar.colorHex)
                 Button { open(event) } label: {
                     Text(event.title).font(.caption2).lineLimit(2)
                         .padding(.horizontal, 2).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(CalendarStyle.color(event.calendar.colorHex).opacity(0.26), in: RoundedRectangle(cornerRadius: 3))
+                        .foregroundStyle(chip.text.color)
+                        .background(chip.fill.color, in: RoundedRectangle(cornerRadius: 3))
                         .padding(.horizontal, 2)
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .top)
                         .contentShape(Rectangle())
@@ -123,7 +130,7 @@ struct MonthGrid: View {
         .buttonStyle(.plain)
         .frame(maxWidth: .infinity).frame(height: rowHeight)
         .clipped()
-        .background(weekend ? CalendarStyle.accent.opacity(0.07) : .clear)
+        .background(weekend ? colors.accent.color.opacity(0.07) : .clear)
         .overlay(alignment: .top) { Divider() }
         .contentShape(Rectangle())
         .highPriorityGesture(LongPressGesture(minimumDuration: 0.5).onEnded { _ in create(day) })

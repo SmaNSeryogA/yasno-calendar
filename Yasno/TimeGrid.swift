@@ -9,7 +9,10 @@ struct TimeGrid: View {
     let open: (CalendarEvent) -> Void
 
     @ScaledMetric(relativeTo: .body) private var hourHeight: CGFloat = 64
-    private let layout = CalendarLayout()
+    @Environment(\.yasnoColors) private var colors
+    @Environment(\.calendar) private var calendar
+
+    private var layout: CalendarLayout { CalendarLayout(calendar: calendar) }
 
     private struct Column: Identifiable {
         var id: Date { day.start }
@@ -46,11 +49,11 @@ struct TimeGrid: View {
                                     Text(column.id.formatted(.dateTime.day())).font(.headline)
                                 }
                                 .frame(width: column.width, height: 48)
-                                .background(layout.calendar.isDateInToday(column.id) ? CalendarStyle.accent.opacity(0.15) : .clear,
+                                .background(layout.calendar.isDateInToday(column.id) ? colors.accent.color.opacity(0.15) : .clear,
                                             in: RoundedRectangle(cornerRadius: 10))
                                 .overlay(alignment: .bottom) {
                                     if layout.calendar.isDate(column.id, inSameDayAs: selected) {
-                                        Capsule().fill(CalendarStyle.accent).frame(width: 18, height: 2)
+                                        Capsule().fill(colors.accent.color).frame(width: 18, height: 2)
                                     }
                                 }
                             }
@@ -62,14 +65,16 @@ struct TimeGrid: View {
                     if allDayCount > 0 {
                         ScrollView {
                             HStack(alignment: .top, spacing: 0) {
-                                Text("Весь день").font(.caption2).foregroundStyle(.secondary).frame(width: 48)
+                                Text("Весь день").font(.caption2).foregroundStyle(colors.secondaryText.color).frame(width: 48)
                                 ForEach(columns) { column in
                                     VStack(spacing: 0) {
                                         ForEach(column.allDay) { item in
+                                            let chip = colors.chip(for: item.calendar.colorHex)
                                             Button { open(item) } label: {
                                                 Text(item.title).font(.caption.weight(.medium)).lineLimit(2)
                                                     .frame(maxWidth: .infinity, minHeight: 44)
-                                                    .background(CalendarStyle.color(item.calendar.colorHex).opacity(0.24),
+                                                    .foregroundStyle(chip.text.color)
+                                                    .background(chip.fill.color,
                                                                 in: RoundedRectangle(cornerRadius: 6))
                                             }
                                             .accessibilityLabel("Весь день, \(item.title)")
@@ -86,7 +91,7 @@ struct TimeGrid: View {
                                 VStack(alignment: .trailing, spacing: 0) {
                                     ForEach(0..<Int(ceil(longest.duration / 3600)), id: \.self) { hour in
                                         Text(CalendarStyle.time(longest.start.addingTimeInterval(Double(hour) * 3600)))
-                                            .font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                                            .font(.caption2.monospacedDigit()).foregroundStyle(colors.secondaryText.color)
                                             .frame(width: 46, height: hourHeight, alignment: .topTrailing)
                                             .id(hour)
                                     }
@@ -104,7 +109,7 @@ struct TimeGrid: View {
             }
             .buttonStyle(.plain)
         }
-        .background(CalendarStyle.card, in: RoundedRectangle(cornerRadius: 14))
+        .background(colors.surface.color, in: RoundedRectangle(cornerRadius: 14))
     }
 
     // В неделю перевода часов соседние дни делят одну шкалу. Переносим на неё местное время каждой колонки.
@@ -121,7 +126,7 @@ struct TimeGrid: View {
     private func lane(_ column: Column, reference: DateInterval) -> some View {
         let height = CGFloat(reference.duration / 3600) * hourHeight
         return ZStack(alignment: .topLeading) {
-            Rectangle().fill(layout.calendar.isDateInWeekend(column.id) ? CalendarStyle.accent.opacity(0.06) : .clear)
+            Rectangle().fill(layout.calendar.isDateInWeekend(column.id) ? colors.accent.color.opacity(0.06) : .clear)
                 .overlay(alignment: .leading) { Divider() }
                 .onLongPressGesture { create(column.id) }
             ForEach(0..<Int(ceil(reference.duration / 3600)), id: \.self) { hour in
@@ -131,6 +136,7 @@ struct TimeGrid: View {
                 let width = column.width / CGFloat(slot.columns)
                 let top = min(axisTime(slot.start, day: column.day, reference: reference), height - 44)
                 let bottom = axisTime(slot.end, day: column.day, reference: reference)
+                let chip = colors.chip(for: slot.event.calendar.colorHex)
                 Button { open(slot.event) } label: {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(CalendarStyle.time(slot.event.draft.start)).font(.caption2.monospacedDigit())
@@ -139,7 +145,8 @@ struct TimeGrid: View {
                     .padding(.horizontal, 3)
                     .frame(width: width - 2, height: max(44, bottom - top - 1), alignment: .topLeading)
                     .clipped()
-                    .background(CalendarStyle.color(slot.event.calendar.colorHex).opacity(0.27),
+                    .foregroundStyle(chip.text.color)
+                    .background(chip.fill.color,
                                 in: RoundedRectangle(cornerRadius: 5))
                 }
                 .offset(x: CGFloat(slot.column) * width + 1, y: top)
