@@ -39,11 +39,22 @@ targets:
   YasnoTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [YasnoTests, Shared/TodaySnapshot.swift]
+    sources: [YasnoTests, Shared/TodaySnapshot.swift, Shared/CalendarLog.swift, Yasno/Core]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ru.yasno.calendar.tests
         GENERATE_INFOPLIST_FILE: YES
+  YasnoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [YasnoUITests]
+    dependencies:
+      - target: Yasno
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ru.yasno.calendar.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Yasno
 schemes:
   Yasno:
     build:
@@ -51,4 +62,4 @@ schemes:
         Yasno: all
         YasnoWidget: all
     test:
-      targets: [YasnoTests]
+      targets: [YasnoTests, YasnoUITests]
