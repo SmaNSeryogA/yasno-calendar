@@ -2,11 +2,13 @@ import SwiftUI
 
 @main
 struct YasnoApp: App {
+    @UIApplicationDelegateAdaptor(YasnoNotificationDelegate.self) private var notificationDelegate
+
     var body: some Scene {
         WindowGroup {
-            TodayView()
-                .environment(\.locale, CalendarStyle.russian)
-                .tint(CalendarStyle.accent)
+            YasnoSettingsRoot {
+                TodayView()
+            }
         }
     }
 }

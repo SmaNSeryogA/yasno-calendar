@@ -26,6 +26,8 @@
 	<string>Ясно читает события на сегодня, чтобы показать их в приложении и виджете.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Ясно показывает события из ваших календарей на iPhone.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Разблокирует календарь по Face ID.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

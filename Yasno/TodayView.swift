@@ -7,6 +7,8 @@ struct TodayView: View {
     @StateObject private var model = CalendarModel()
     @Environment(\.scenePhase) private var phase
     @Environment(\.openURL) private var openURL
+    @Environment(\.yasnoColors) private var colors
+    @EnvironmentObject private var settings: ThemeStore
 
     var body: some View {
         NavigationStack {
@@ -15,7 +17,7 @@ struct TodayView: View {
                     switch model.status {
                     case .fullAccess:
                         if model.events.isEmpty {
-                            Text("На сегодня событий нет").foregroundStyle(.secondary)
+                            Text("На сегодня событий нет").foregroundStyle(colors.secondaryText.color)
                         } else {
                             ForEach(model.events.indices, id: \.self) { index in
                                 let event = model.events[index]
@@ -25,7 +27,7 @@ struct TodayView: View {
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text(event.title)
                                         Text(event.allDay ? "Весь день" : CalendarStyle.time(event.start))
-                                            .font(.subheadline).foregroundStyle(.secondary)
+                                            .font(.subheadline).foregroundStyle(colors.secondaryText.color)
                                     }
                                 }
                             }
@@ -33,7 +35,7 @@ struct TodayView: View {
                     case .notDetermined:
                         Text("Разрешите чтение календаря, чтобы видеть свои события здесь и в виджете.")
                         Button("Разрешить доступ к календарю") {
-                            Task { await model.requestAccess() }
+                            Task { await model.requestAccess(hideDuplicateHolidays: settings.hideDuplicateHolidays) }
                         }
                         .disabled(model.requesting)
                     default:
@@ -43,28 +45,44 @@ struct TodayView: View {
                         }
                     }
                 }
-
-                Section("Диагностика") {
-                    LabeledContent("Доступ к календарю", value: model.accessDescription)
-                    LabeledContent("Общая папка", value: model.hasContainer ? "Доступна" : "Недоступна")
-                    LabeledContent("Последняя запись", value: model.writtenAt.map {
-                        $0.formatted(date: .numeric, time: .standard)
-                    } ?? "Нет снимка")
-                    if let issue = model.issue {
-                        Text(issue).font(.footnote)
+                .listRowBackground(colors.surface.color)
+            }
+            .scrollContentBackground(.hidden)
+            .background(colors.background.color.ignoresSafeArea())
+            .foregroundStyle(colors.text.color)
+            .navigationTitle("Ясно")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    NavigationLink {
+                        YasnoSettingsView {
+                            YasnoAboutView(status: model.status, hasContainer: model.hasContainer,
+                                           writtenAt: model.writtenAt, issue: model.issue)
+                        }
+                    } label: {
+                        Label("Настройки", systemImage: "gearshape")
+                            .labelStyle(.iconOnly)
                     }
                 }
             }
-            .navigationTitle("Ясно")
         }
         .onChange(of: phase, initial: true) { _, newPhase in
-            if newPhase == .active { model.refresh() }
+            if newPhase == .active { refresh() }
+        }
+        .onChange(of: settings.hideDuplicateHolidays) { _, _ in
+            if phase == .active { refresh() }
+        }
+        .onChange(of: model.status) { _, _ in
+            settings.refreshDigests()
         }
         .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged, object: model.store)) { _ in
-            if phase == .active { model.refresh() }
+            if phase == .active { refresh() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
-            if phase == .active { model.refresh() }
+            if phase == .active { refresh() }
         }
+    }
+
+    private func refresh() {
+        model.refresh(hideDuplicateHolidays: settings.hideDuplicateHolidays)
     }
 }

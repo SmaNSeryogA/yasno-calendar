@@ -2,17 +2,24 @@ import EventKit
 import UIKit
 
 enum CalendarSource {
-    static func snapshot(from store: EKEventStore, at now: Date) -> TodaySnapshot {
-        let calendar = Calendar.current
-        let day = calendar.dateInterval(of: .day, for: now)!
+    static func snapshot(from store: EKEventStore, at now: Date, calendar: Calendar = .current,
+                         hideDuplicateHolidays: Bool = false) -> TodaySnapshot {
+        guard let day = calendar.dateInterval(of: .day, for: now) else {
+            return TodaySnapshot(date: now, events: [], writtenAt: now)
+        }
         let predicate = store.predicateForEvents(withStart: day.start, end: day.end, calendars: nil)
-        let events = store.events(matching: predicate).compactMap { event -> TodayEvent? in
+        let matching = store.events(matching: predicate).filter { event in
             guard let start = event.startDate, let end = event.endDate,
-                  start < day.end, end > day.start || start == day.start else { return nil }
+                  start < day.end else { return false }
+            return end > day.start || start == day.start
+        }
+        let distinct = hideDuplicateHolidays ? HolidayDedup.filterEventKitHolidays(matching, calendar: calendar) : matching
+        let events = distinct.compactMap { event -> TodayEvent? in
+            guard let start = event.startDate, let end = event.endDate else { return nil }
             let title = event.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            return TodayEvent(title: title.isEmpty ? "Без названия" : title,
+            return TodayEvent(title: title.isEmpty ? String(localized: "Без названия") : title,
                               start: start, end: end, allDay: event.isAllDay,
-                              colorHex: hexColor(event.calendar.cgColor))
+                              colorHex: hexColor(event.calendar?.cgColor))
         }
         return TodaySnapshot(date: day.start, events: events.sorted(by: TodayEvent.precedes), writtenAt: now)
     }

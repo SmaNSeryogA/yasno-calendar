@@ -7,7 +7,6 @@ struct TodayWidget: Widget {
         StaticConfiguration(kind: "YasnoToday", provider: TodayProvider()) { entry in
             TodayWidgetView(entry: entry)
                 .environment(\.locale, CalendarStyle.russian)
-                .containerBackground(.background, for: .widget)
         }
         .configurationDisplayName("Сегодня")
         .description("Ближайшие события из ваших календарей.")
@@ -18,14 +17,19 @@ struct TodayWidget: Widget {
 private struct TodayWidgetView: View {
     let entry: TodayEntry
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.colorScheme) private var scheme
+    @Environment(\.showsWidgetContainerBackground) private var showsBackground
 
     private var onLockScreen: Bool { family == .accessoryRectangular }
+    private var usesPalette: Bool { !onLockScreen && showsBackground && renderingMode == .fullColor }
+    private var colors: PaletteColors { CalendarPalette.graphite.colors(for: scheme) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: onLockScreen ? 1 : 5) {
             Text(entry.date.formatted(.dateTime.locale(CalendarStyle.russian).weekday(.wide).day().month(.abbreviated)))
                 .font(onLockScreen ? .caption.bold() : .headline)
-                .foregroundStyle(onLockScreen ? Color.primary : CalendarStyle.accent)
+                .foregroundStyle(usesPalette ? colors.accent.color : Color.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
             switch entry.content {
@@ -47,7 +51,7 @@ private struct TodayWidgetView: View {
                             Circle().fill(CalendarStyle.color(event.colorHex)).frame(width: 6, height: 6)
                         }
                         Text(event.allDay ? "Весь день" : CalendarStyle.time(event.start))
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(usesPalette ? colors.secondaryText.color : Color.secondary)
                         Text(event.title)
                     }
                     .font(.caption)
@@ -55,10 +59,15 @@ private struct TodayWidgetView: View {
                     .privacySensitive()
                 }
                 if direct {
-                    Text("прямое чтение").font(.caption2).foregroundStyle(.secondary)
+                    Text("прямое чтение").font(.caption2)
+                        .foregroundStyle(usesPalette ? colors.secondaryText.color : Color.secondary)
                 }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .foregroundStyle(usesPalette ? colors.text.color : Color.primary)
+        .containerBackground(for: .widget) {
+            usesPalette ? colors.surface.color : Color.clear
+        }
     }
 }
