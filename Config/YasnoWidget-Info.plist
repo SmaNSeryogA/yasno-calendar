@@ -20,8 +20,10 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>Ясно показывает задачи и отмечает их в «Напоминаниях», когда вы нажимаете на кружок. В приложении можно добавить задачу в выбранный список.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Ясно читает события на сегодня, чтобы показать их в приложении и виджете.</string>
+	<string>Ясно показывает события в приложении и виджетах и сохраняет отсчёты в календаре «Важные даты».</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Ясно показывает события из ваших календарей на iPhone.</string>
 	<key>NSExtension</key>
