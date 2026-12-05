@@ -16,6 +16,14 @@ enum CalendarStyle {
     }
     static let russian = Locale(identifier: "ru_RU")
 
+    /// «Декабрь 2026» — именительный падеж месяца, без «г.».
+    static func monthTitle(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = russian
+        formatter.dateFormat = "LLLL yyyy"
+        return formatter.string(from: date).capitalized(with: russian)
+    }
+
     static func time(_ date: Date) -> String {
         date.formatted(Date.FormatStyle(date: .omitted, time: .shortened, locale: russian))
     }

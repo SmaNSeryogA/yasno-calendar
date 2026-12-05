@@ -138,11 +138,19 @@ struct TimeGrid: View {
                 let bottom = axisTime(slot.end, day: column.day, reference: reference)
                 let chip = colors.chip(for: slot.event.calendar.colorHex)
                 Button { open(slot.event) } label: {
+                    // В узкой колонке (неделя на 7 дней) время скрываем: название важнее и занимает все строки.
+                    let compact = width < 64
+                    let lines = max(1, Int((max(44, bottom - top - 1) - 4) / (compact ? 12 : 15)))
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(CalendarStyle.time(slot.event.draft.start)).font(.caption2.monospacedDigit())
-                        Text(slot.event.title).font(.caption.weight(.semibold)).lineLimit(2)
+                        if !compact {
+                            Text(CalendarStyle.time(slot.event.draft.start)).font(.caption2.monospacedDigit())
+                        }
+                        Text(slot.event.title)
+                            .font(compact ? .system(size: 10, weight: .semibold) : .caption.weight(.semibold))
+                            .lineLimit(compact ? lines : max(2, lines - 1))
+                            .minimumScaleFactor(compact ? 0.85 : 1)
                     }
-                    .padding(.horizontal, 3)
+                    .padding(.horizontal, compact ? 2 : 3).padding(.top, 2)
                     .frame(width: width - 2, height: max(44, bottom - top - 1), alignment: .topLeading)
                     .clipped()
                     .foregroundStyle(chip.text.color)

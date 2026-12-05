@@ -77,9 +77,10 @@ struct WidgetMonthGrid: View {
         let ink = mini ? Color.primary : CalendarStyle.accent
         return VStack(spacing: 0) {
             Text(String(layout.calendar.component(.day, from: date)))
-                .font(.system(size: min(diameter * 0.84, mini ? 11 : 16), weight: isToday ? .bold : .regular))
+                .font(.system(size: min(diameter * 0.66, mini ? 11 : 16), weight: isToday ? .bold : .regular))
+                .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5)
                 .foregroundStyle(isToday ? ink : (inMonth || mini ? Color.primary : .secondary))
-                .frame(width: diameter, height: diameter)
+                .frame(minWidth: diameter, minHeight: diameter)
                 .background { if isToday { Circle().strokeBorder(ink, lineWidth: 1) } }
             HStack(spacing: 1) {
                 ForEach(Array(matches.prefix(mini ? 1 : 3).indices), id: \.self) { index in

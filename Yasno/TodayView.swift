@@ -37,7 +37,7 @@ struct TodayView: View {
     private var agenda: [CalendarEvent] { model.byDay[selected] ?? [] }
     private var heading: String {
         switch mode {
-        case .month: return selected.formatted(.dateTime.locale(CalendarStyle.russian).month(.wide).year()).capitalized
+        case .month: return CalendarStyle.monthTitle(selected)
         case .week: return "Неделя \(layout.calendar.component(.weekOfYear, from: days[0]))"
         case .day: return selected.formatted(.dateTime.locale(CalendarStyle.russian).day().month(.wide))
         }
