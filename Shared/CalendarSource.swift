@@ -7,21 +7,28 @@ enum CalendarSource {
         guard let day = calendar.dateInterval(of: .day, for: now) else {
             return TodaySnapshot(date: now, events: [], writtenAt: now)
         }
-        let predicate = store.predicateForEvents(withStart: day.start, end: day.end, calendars: nil)
-        let matching = store.events(matching: predicate).filter { event in
-            guard let start = event.startDate, let end = event.endDate,
-                  start < day.end else { return false }
-            return end > day.start || start == day.start
+        let events = Self.events(from: store, in: day, calendar: calendar, hideDuplicateHolidays: hideDuplicateHolidays)
+        return TodaySnapshot(date: day.start, events: events.sorted(by: TodayEvent.precedes), writtenAt: now)
+    }
+
+    static func matchingEvents(from store: EKEventStore, in interval: DateInterval,
+                               calendar: Calendar, hideDuplicateHolidays: Bool) -> [EKEvent] {
+        let predicate = store.predicateForEvents(withStart: interval.start, end: interval.end, calendars: nil)
+        let matches = store.events(matching: predicate).filter { event in
+            guard let start = event.startDate, let end = event.endDate, start < interval.end else { return false }
+            return end > interval.start || start >= interval.start
         }
-        let distinct = hideDuplicateHolidays ? HolidayDedup.filterEventKitHolidays(matching, calendar: calendar) : matching
-        let events = distinct.compactMap { event -> TodayEvent? in
-            guard let start = event.startDate, let end = event.endDate else { return nil }
+        return hideDuplicateHolidays ? HolidayDedup.filterEventKitHolidays(matches, calendar: calendar) : matches
+    }
+
+    static func events(from store: EKEventStore, in interval: DateInterval, calendar: Calendar = .current,
+                       hideDuplicateHolidays: Bool = false) -> [TodayEvent] {
+        matchingEvents(from: store, in: interval, calendar: calendar, hideDuplicateHolidays: hideDuplicateHolidays).map { event in
             let title = event.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             return TodayEvent(title: title.isEmpty ? String(localized: "Без названия") : title,
-                              start: start, end: end, allDay: event.isAllDay,
+                              start: event.startDate, end: event.endDate, allDay: event.isAllDay,
                               colorHex: hexColor(event.calendar?.cgColor))
         }
-        return TodaySnapshot(date: day.start, events: events.sorted(by: TodayEvent.precedes), writtenAt: now)
     }
 
     static func hexColor(_ cgColor: CGColor?) -> String {

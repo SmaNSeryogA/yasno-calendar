@@ -1,64 +1,96 @@
 import EventKit
+import Foundation
 import WidgetKit
 
-enum TodayContent {
-    case snapshot(TodaySnapshot, direct: Bool)
-    case openApp
-}
-
-struct TodayEntry: TimelineEntry {
-    let date: Date
-    let content: TodayContent
-}
-
 struct TodayProvider: TimelineProvider {
-    func placeholder(in context: Context) -> TodayEntry {
-        TodayEntry(date: Date(), content: .openApp)
-    }
+    let kind: CalendarWidgetKind
+    let layout = WidgetCalendar()
+
+    func placeholder(in context: Context) -> TodayEntry { .example(at: Date()) }
 
     func getSnapshot(in context: Context, completion: @escaping (TodayEntry) -> Void) {
         let now = Date()
-        completion(TodayEntry(date: now, content: load(at: now)))
+        completion(context.isPreview ? .example(at: now) : load(at: now))
     }
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<TodayEntry>) -> Void) {
         let now = Date()
-        let midnight = Calendar.current.dateInterval(of: .day, for: now)!.end
-        let content = load(at: now)
-        var entries = [TodayEntry(date: now, content: content)]
-        var refresh = midnight
-
-        if case let .snapshot(snapshot, direct) = content {
-            let afterWrite = snapshot.writtenAt.addingTimeInterval(15 * 60)
-            if afterWrite > now { refresh = min(refresh, afterWrite) }
-            // В режиме EventKit приложение не сообщает виджету об изменениях своей записью.
-            if direct { refresh = min(refresh, now.addingTimeInterval(15 * 60)) }
-            var cursor = now
-            while let end = snapshot.upcoming(at: cursor).map(\.end).filter({ $0 > cursor }).min(), end < midnight {
-                entries.append(TodayEntry(date: end, content: content))
-                cursor = end
+        let midnight = layout.day(now, plus: 1)
+        let first = load(at: now)
+        let events = first.events ?? []
+        var changes = kind.needsNearest || kind == .today ? layout.timelineDates(from: now, events: events) : [now]
+        if kind == .ring {
+            // В последний час до ближайшего старта кольцо меняется каждые пять минут.
+            var previous = now
+            for start in Set(events.map(\.start).filter { $0 > now }).sorted() {
+                let ticks = stride(from: 5, through: 60, by: 5).map {
+                    start.addingTimeInterval(Double(-60 * $0))
+                }
+                changes += ticks.filter { $0 > previous && $0 < midnight }
+                previous = start
+                if previous >= midnight { break }
             }
         }
-        // Даже если система отложит запрос нового таймлайна, вчерашних названий уже не будет.
-        entries.append(TodayEntry(date: midnight, content: .openApp))
+        let scheduled = Set(changes.filter { $0 < midnight }).sorted()
+        let boundaries = scheduled.prefix(32)
+        var entries = boundaries.map {
+            TodayEntry(date: $0, page: first.page, events: first.events, monthEvents: first.monthEvents)
+        }
+        if kind.needsNearest {
+            entries.append(TodayEntry(date: midnight, page: midnight, events: first.events))
+        } else {
+            entries.append(load(at: midnight))
+        }
+        let nextChange = scheduled.dropFirst(boundaries.count).first ?? midnight
+        let refresh = min(nextChange, now.addingTimeInterval(30 * 60))
         completion(Timeline(entries: entries, policy: .after(refresh)))
     }
 
-    private func load(at now: Date) -> TodayContent {
-        let access = EKEventStore.authorizationStatus(for: .event)
-        guard access == .fullAccess || access == .notDetermined else { return .openApp }
-        if let url = SnapshotFile.url, FileManager.default.fileExists(atPath: url.path) {
-            do {
-                let snapshot = try SnapshotFile.read(at: url)
-                let age = now.timeIntervalSince(snapshot.writtenAt)
-                if Calendar.current.isDate(snapshot.date, inSameDayAs: now), (0..<900).contains(age) {
-                    return .snapshot(snapshot, direct: false)
-                }
-            } catch {
-                CalendarLog.error("Чтение снимка виджета", error)
-            }
+    private func load(at date: Date) -> TodayEntry {
+        let page = WidgetPageIntent.page(for: kind, at: date, layout: layout)
+        let midnight = layout.day(date, plus: 1)
+        func read(_ dates: [Date], lookAhead: Bool = false) -> [TodayEvent]? {
+            guard let first = dates.first, let last = dates.last else { return [] }
+            let interval = DateInterval(start: layout.day(first), end: layout.day(last, plus: 1))
+            return WidgetEventReader.read(dates: interval, lookAhead: lookAhead, midnight: midnight, layout: layout)
         }
-        guard access == .fullAccess else { return .openApp }
-        return .snapshot(CalendarSource.snapshot(from: EKEventStore(), at: now), direct: true)
+
+        var grid: [TodayEvent] = []
+        let events: [TodayEvent]?
+        switch kind {
+        case .month, .combined:
+            let days = layout.monthGrid(page)
+            guard let month = read(days) else { return TodayEntry(date: date, page: page, events: nil) }
+            grid = month
+            if kind == .month {
+                events = []
+            } else if days.contains(layout.day(date)) && days.contains(midnight) {
+                events = month.filter { $0.start < layout.day(midnight, plus: 1) && $0.end >= layout.day(date) }
+            } else {
+                events = read([date, midnight])
+            }
+        case .miniMonth: events = read(layout.miniMonth(date))
+        case .week: events = read(layout.week(date))
+        case .agenda: events = read([page, layout.day(page, plus: 1)])
+        case .next, .ring, .nearest: events = read([date, midnight], lookAhead: true)
+        case .today: events = snapshotEvents(on: date) ?? read([date])
+        case .date: events = WidgetEventReader.hasAccess ? [] : nil
+        }
+        return TodayEntry(date: date, page: page, events: events, monthEvents: grid)
+    }
+
+    private func snapshotEvents(on date: Date) -> [TodayEvent]? {
+        let status = EKEventStore.authorizationStatus(for: .event)
+        guard status == .fullAccess || status == .notDetermined,
+              let url = SnapshotFile.url, FileManager.default.fileExists(atPath: url.path) else { return nil }
+        do {
+            let snapshot = try SnapshotFile.read(at: url)
+            guard layout.calendar.isDate(snapshot.date, inSameDayAs: date),
+                  (0..<900).contains(date.timeIntervalSince(snapshot.writtenAt)) else { return nil }
+            return snapshot.events
+        } catch {
+            CalendarLog.error("Чтение снимка виджета", error)
+            return nil
+        }
     }
 }

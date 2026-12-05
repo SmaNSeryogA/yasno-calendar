@@ -9,6 +9,7 @@ struct YasnoApp: App {
             YasnoSettingsRoot {
                 TodayView()
             }
+            .reloadWidgetsOnCalendarChange()
         }
     }
 }

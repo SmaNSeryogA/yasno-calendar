@@ -7,7 +7,7 @@ struct TasksWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: ReminderStore.widgetKind, provider: TasksProvider()) { entry in
             TasksWidgetContent(entry: entry)
-                .containerBackground(.background, for: .widget)
+                .modifier(WidgetPaletteBackground())
         }
         .configurationDisplayName("Задачи")
         .description("Задачи на сегодня. Нажмите на кружок, чтобы отметить выполнение.")

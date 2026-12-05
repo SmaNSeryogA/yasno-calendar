@@ -5,14 +5,9 @@ import WidgetKit
 struct CountdownWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: CountdownStore.widgetKind, provider: CountdownProvider()) { entry in
+            let overlay = entry.cards.first.map { CalendarStyle.color($0.metadata.color.rawValue).opacity(0.18) }
             CountdownWidgetContent(entry: entry)
-                .containerBackground(for: .widget) {
-                    if let first = entry.cards.first {
-                        CalendarStyle.color(first.metadata.color.rawValue).opacity(0.18)
-                    } else {
-                        Color(uiColor: .systemBackground)
-                    }
-                }
+                .modifier(WidgetPaletteBackground(overlay: overlay ?? .clear))
         }
         .configurationDisplayName("Отсчёт")
         .description("Сколько дней осталось до ближайших важных дат.")
