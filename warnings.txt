@@ -1,0 +1,4 @@
+/Users/runner/work/yasno-calendar/yasno-calendar/Yasno/Assets.xcassets: warning: Could not get trait set for device iPhone18,1 with version 26.2
+/Users/runner/work/yasno-calendar/yasno-calendar/Yasno/Settings/YasnoSettingsView.swift:73:26: warning: converting non-sendable function value to '@isolated(any) @Sendable (Bool) -> Void' may introduce data races
+2026-12-05 17:55:15.427 appintentsmetadataprocessor[4500:16929] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'Yasno' from project 'Yasno')

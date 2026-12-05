@@ -1,0 +1,160 @@
+    t =   101.15s     Synthesize event
+    t =   101.51s     Wait for ru.yasno.calendar to idle
+    t =   102.66s Waiting 10.0s for "event-title" Any to exist
+    t =   103.70s     Checking `Expect predicate `existsNoRetry == 1` for object "event-title" Any`
+    t =   103.70s         Checking existence of `"event-title" Any`
+    t =   105.89s Tap "event-title" Any
+    t =   105.90s     Wait for ru.yasno.calendar to idle
+    t =   105.94s     Find the "event-title" Any
+    t =   108.25s     Check for interrupting elements affecting "event-title" TextField
+    t =   108.92s     Synthesize event
+    t =   109.27s     Wait for ru.yasno.calendar to idle
+    t =   110.00s Type 'Стоматолог' into "event-title" Any
+    t =   110.00s     Wait for ru.yasno.calendar to idle
+    t =   110.27s     Find the "event-title" Any
+    t =   114.31s     Check for interrupting elements affecting "event-title" TextField
+    t =   115.01s     Synthesize event
+    t =   115.42s     Wait for ru.yasno.calendar to idle
+    t =   115.93s Tap "event-save" Button
+    t =   115.93s     Wait for ru.yasno.calendar to idle
+    t =   115.97s     Find the "event-save" Button
+    t =   117.09s     Check for interrupting elements affecting "event-save" Button
+    t =   117.54s     Synthesize event
+    t =   117.92s     Wait for ru.yasno.calendar to idle
+    t =   119.72s Waiting 15.0s for Button (First Match) to exist
+    t =   120.77s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   120.77s         Checking existence of `Button (First Match)`
+    t =   121.09s Tap "Сегодня" Button
+    t =   121.09s     Wait for ru.yasno.calendar to idle
+    t =   121.10s     Find the "Сегодня" Button
+    t =   121.24s     Check for interrupting elements affecting "Сегодня" Button
+    t =   121.40s     Synthesize event
+    t =   121.76s     Wait for ru.yasno.calendar to idle
+    t =   121.77s Tap "Месяц" Button
+    t =   121.78s     Wait for ru.yasno.calendar to idle
+    t =   121.81s     Find the "Месяц" Button
+    t =   122.27s     Check for interrupting elements affecting "Месяц" Button
+    t =   122.41s     Synthesize event
+    t =   122.75s     Wait for ru.yasno.calendar to idle
+    t =   125.53s Find the "Месяц" Button
+    t =   125.80s Waiting 10.0s for Button (First Match) to exist
+    t =   126.85s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   126.86s         Checking existence of `Button (First Match)`
+    t =   127.12s Find the Target Application 'ru.yasno.calendar'
+    t =   140.95s Added attachment named 'month-light'
+    t =   140.95s Tap Button (First Match)
+    t =   140.95s     Wait for ru.yasno.calendar to idle
+    t =   140.96s     Find the Button (First Match)
+    t =   141.23s     Check for interrupting elements affecting "9:00, Выставка, Календарь" Button
+    t =   141.36s     Synthesize event
+    t =   141.71s     Wait for ru.yasno.calendar to idle
+    t =   142.12s Waiting 10.0s for "Изменить событие" Button to exist
+    t =   143.17s     Checking `Expect predicate `existsNoRetry == 1` for object "Изменить событие" Button`
+    t =   143.17s         Checking existence of `"Изменить событие" Button`
+    t =   143.51s Tap "Закрыть" Button
+    t =   143.51s     Wait for ru.yasno.calendar to idle
+    t =   143.52s     Find the "Закрыть" Button
+    t =   143.84s     Check for interrupting elements affecting "Закрыть" Button
+    t =   144.10s     Synthesize event
+    t =   144.47s     Wait for ru.yasno.calendar to idle
+    t =   145.04s Pinch with scale 1.6, velocity 1.2 in Target Application 'ru.yasno.calendar'
+    t =   145.04s     Wait for ru.yasno.calendar to idle
+    t =   145.06s     Find the Target Application 'ru.yasno.calendar'
+    t =   145.29s     Check for interrupting elements affecting "Ясно" Application
+    t =   145.45s     Synthesize event
+    t =   145.46s         Pinching with rect {{50, 50}, {302, 774}}
+    t =   147.18s     Wait for ru.yasno.calendar to idle
+    t =   147.26s Waiting 10.0s for "5 дней" Button to exist
+    t =   148.27s     Checking `Expect predicate `existsNoRetry == 1` for object "5 дней" Button`
+    t =   148.27s         Checking existence of `"5 дней" Button`
+    t =   148.46s Tap "5 дней" Button
+    t =   148.46s     Wait for ru.yasno.calendar to idle
+    t =   148.47s     Find the "5 дней" Button
+    t =   148.71s     Check for interrupting elements affecting "5 дней" Button
+    t =   148.85s     Synthesize event
+    t =   149.23s     Wait for ru.yasno.calendar to idle
+    t =   149.28s Find the "5 дней" Button
+    t =   149.53s Tap "3 дня" Button
+    t =   149.54s     Wait for ru.yasno.calendar to idle
+    t =   149.55s     Find the "3 дня" Button
+    t =   149.75s     Check for interrupting elements affecting "3 дня" Button
+    t =   149.91s     Synthesize event
+    t =   150.28s     Wait for ru.yasno.calendar to idle
+    t =   150.30s Find the "3 дня" Button
+    t =   150.57s Tap "7 дней" Button
+    t =   150.57s     Wait for ru.yasno.calendar to idle
+    t =   150.61s     Find the "7 дней" Button
+    t =   150.83s     Check for interrupting elements affecting "7 дней" Button
+    t =   150.96s     Synthesize event
+    t =   151.30s     Wait for ru.yasno.calendar to idle
+    t =   151.36s Tap "Сегодня" Button
+    t =   151.36s     Wait for ru.yasno.calendar to idle
+    t =   151.38s     Find the "Сегодня" Button
+    t =   151.71s     Check for interrupting elements affecting "Сегодня" Button
+    t =   151.90s     Synthesize event
+    t =   152.25s     Wait for ru.yasno.calendar to idle
+    t =   152.30s Waiting 10.0s for "7 дней" Button to exist
+    t =   153.30s     Checking `Expect predicate `existsNoRetry == 1` for object "7 дней" Button`
+    t =   153.31s         Checking existence of `"7 дней" Button`
+    t =   153.50s Waiting 10.0s for Button (First Match) to exist
+    t =   154.52s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   154.53s         Checking existence of `Button (First Match)`
+    t =   154.84s Find the Target Application 'ru.yasno.calendar'
+    t =   155.26s Added attachment named 'week-light'
+    t =   155.27s Tap "День" Button
+    t =   155.27s     Wait for ru.yasno.calendar to idle
+    t =   155.28s     Find the "День" Button
+    t =   155.44s     Check for interrupting elements affecting "День" Button
+    t =   155.60s     Synthesize event
+    t =   155.93s     Wait for ru.yasno.calendar to idle
+    t =   155.96s Find the "День" Button
+    t =   156.22s Waiting 10.0s for Button (First Match) to exist
+    t =   157.27s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =   157.27s         Checking existence of `Button (First Match)`
+    t =   157.46s Find the Target Application 'ru.yasno.calendar'
+    t =   157.99s Added attachment named 'day-light'
+    t =   158.00s Tap "new-event" Button
+    t =   158.00s     Wait for ru.yasno.calendar to idle
+    t =   158.01s     Find the "new-event" Button
+    t =   158.13s     Check for interrupting elements affecting "new-event" Button
+    t =   158.27s     Synthesize event
+    t =   159.40s     Wait for ru.yasno.calendar to idle
+    t =   160.24s Tap "event-title" Any
+    t =   160.25s     Wait for ru.yasno.calendar to idle
+    t =   160.68s     Find the "event-title" Any
+    t =   163.53s     Check for interrupting elements affecting "event-title" TextField
+    t =   164.23s     Synthesize event
+    t =   164.61s     Wait for ru.yasno.calendar to idle
+    t =   165.56s Type 'Прогулка в парке' into "event-title" Any
+    t =   165.56s     Wait for ru.yasno.calendar to idle
+    t =   166.31s     Find the "event-title" Any
+    t =   170.36s     Check for interrupting elements affecting "event-title" TextField
+    t =   170.89s     Synthesize event
+    t =   171.38s     Wait for ru.yasno.calendar to idle
+    t =   171.56s Tap "Весь день" Switch
+    t =   171.56s     Wait for ru.yasno.calendar to idle
+    t =   177.64s     Find the "Весь день" Switch
+    t =   178.54s     Check for interrupting elements affecting "Весь день" Switch
+    t =   178.94s     Synthesize event
+    t =   179.35s     Wait for ru.yasno.calendar to idle
+    t =   179.37s Checking existence of `"event-save" Button`
+    t =   179.83s Find the Target Application 'ru.yasno.calendar'
+    t =   180.59s Added attachment named 'form-light'
+    t =   180.60s Tear Down
+Test Case '-[YasnoUITests.CalendarScreenTests testLightScreens]' passed (181.091 seconds).
+Test Suite 'CalendarScreenTests' passed at 2026-12-05 18:07:24.727.
+	 Executed 1 test, with 0 failures (0 unexpected) in 181.091 (181.093) seconds
+Test Suite 'YasnoUITests.xctest' passed at 2026-12-05 18:07:24.729.
+	 Executed 1 test, with 0 failures (0 unexpected) in 181.091 (181.095) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 18:07:24.730.
+	 Executed 1 test, with 0 failures (0 unexpected) in 181.091 (181.098) seconds
+2026-12-05 18:07:25.715 xcodebuild[10401:39087] [MT] IDETestOperationsObserverDebug: 240.298 elapsed -- Testing started completed.
+2026-12-05 18:07:25.715 xcodebuild[10401:39087] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 18:07:25.715 xcodebuild[10401:39087] [MT] IDETestOperationsObserverDebug: 240.298 sec, +240.298 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/yasno-calendar/yasno-calendar/build/screens.wGJ6fL/light.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

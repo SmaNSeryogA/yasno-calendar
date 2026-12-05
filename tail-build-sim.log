@@ -1,0 +1,160 @@
+2026-12-05 17:55:12.174 appintentsmetadataprocessor[4359:16539] Starting appintentsmetadataprocessor export
+2026-12-05 17:55:12.276 appintentsmetadataprocessor[4359:16539] Writing Metadata.appintents
+2026-12-05 17:55:12.276 appintentsmetadataprocessor[4359:16539] Metadata root: /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest/Metadata.appintents
+
+AppIntentsSSUTraining (in target 'YasnoTests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest/Info.plist --temp-dir-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoTests.build/ssu --bundle-id ru.yasno.calendar.tests --product-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest --extracted-metadata-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoTests.build/YasnoTests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-05 17:55:12.314 appintentsnltrainingprocessor[4365:16554] Parsing options for appintentsnltrainingprocessor
+2026-12-05 17:55:12.317 appintentsnltrainingprocessor[4365:16554] Starting AppIntents SSU YAML Generation
+2026-12-05 17:55:12.334 appintentsnltrainingprocessor[4365:16554] No AppShortcuts found - Skipping.
+
+CodeSign /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest (in target 'YasnoTests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest
+
+RegisterExecutionPolicyException /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest (in target 'YasnoTests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-RegisterExecutionPolicyException /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest
+
+Touch /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest (in target 'YasnoTests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /usr/bin/touch -c /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoTests.xctest
+
+CodeSign /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/Yasno.debug.dylib (in target 'Yasno' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/Yasno.debug.dylib
+
+CodeSign /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/__preview.dylib (in target 'Yasno' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/__preview.dylib
+
+CodeSign /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app (in target 'Yasno' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/Yasno.build/Yasno.app.xcent --timestamp\=none --generate-entitlement-der /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app
+
+ValidateEmbeddedBinary /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoWidget.appex (in target 'Yasno' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/embeddedBinaryValidationUtility /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/PlugIns/YasnoWidget.appex -signing-cert - -info-plist-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app/Info.plist
+
+RegisterExecutionPolicyException /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app (in target 'Yasno' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-RegisterExecutionPolicyException /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app
+
+Validate /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app (in target 'Yasno' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-validationUtility /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app -infoplist-subpath Info.plist
+
+Touch /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app (in target 'Yasno' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /usr/bin/touch -c /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/Yasno.app
+
+Ld /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/YasnoUITests normal (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target x86_64-apple-ios18.0-simulator -bundle -isysroot /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk -O0 -L/Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -L/Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator -L/Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib -F/Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/EagerLinkingTBDs/Debug-iphonesimulator -F/Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/YasnoUITests.LinkFileList -Xlinker -rpath -Xlinker @loader_path/Frameworks -Xlinker -rpath -Xlinker @executable_path/Frameworks -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/YasnoUITests_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -objc_abi_version -Xlinker 2 -Xlinker -dependency_info -Xlinker /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/YasnoUITests_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphonesimulator -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/YasnoUITests.swiftmodule -framework XCTest -lXCTestSwiftSupport -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __entitlements -Xlinker /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/YasnoUITests.xctest-Simulated.xcent -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __ents_der -Xlinker /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/YasnoUITests.xctest-Simulated.xcent.der -Xlinker -no_adhoc_codesign -o /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/YasnoUITests
+
+ProcessInfoPlistFile /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Info.plist /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/empty-YasnoUITests.plist (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-infoPlistUtility /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/empty-YasnoUITests.plist -producttype com.apple.product-type.bundle.ui-testing -expandbuildsettings -format binary -platform iphonesimulator -additionalcontentfile /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/ProductTypeInfoPlistAdditions.plist -o /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Info.plist
+
+CopySwiftLibs /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/YasnoUITests --scan-folder /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Frameworks --scan-folder /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/PlugIns --scan-folder /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/SystemExtensions --scan-folder /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Extensions --platform iphonesimulator --toolchain /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Frameworks --strip-bitcode --scan-executable /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib --strip-bitcode-tool /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name YasnoUITests --sdk-root /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator18.5.sdk --xcode-version 16F6 --platform-family iOS --deployment-target 18.0 --bundle-identifier ru.yasno.calendar.uitests --output /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest --target-triple x86_64-apple-ios18.0-simulator --binary-file /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/YasnoUITests --dependency-file /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/YasnoUITests_dependency_info.dat --stringsdata-file /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/YasnoUITests.SwiftFileList --metadata-file-list /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/YasnoUITests.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/YasnoUITests.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/Objects-normal/x86_64/YasnoUITests.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-05 17:55:15.423 appintentsmetadataprocessor[4500:16929] Starting appintentsmetadataprocessor export
+2026-12-05 17:55:15.427 appintentsmetadataprocessor[4500:16929] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+AppIntentsSSUTraining (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Info.plist --temp-dir-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/ssu --bundle-id ru.yasno.calendar.uitests --product-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest --extracted-metadata-path /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Metadata.appintents --metadata-file-list /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Intermediates.noindex/Yasno.build/Debug-iphonesimulator/YasnoUITests.build/YasnoUITests.DependencyMetadataFileList --archive-ssu-assets
+2026-12-05 17:55:15.455 appintentsnltrainingprocessor[4501:16932] Parsing options for appintentsnltrainingprocessor
+2026-12-05 17:55:15.457 appintentsnltrainingprocessor[4501:16932] No AppShortcuts found - Skipping.
+
+MkDir /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /bin/mkdir -p /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app
+
+CopyPlistFile /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Info.plist /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copyPlist --validate --convert xml1 --macro-expansion WRAPPEDPRODUCTNAME YasnoUITests-Runner --macro-expansion WRAPPEDPRODUCTBUNDLEIDENTIFIER ru.yasno.calendar.uitests.xctrunner --macro-expansion TESTPRODUCTNAME YasnoUITests --macro-expansion TESTPRODUCTBUNDLEIDENTIFIER ru.yasno.calendar.uitests --copy-value UIDeviceFamily /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest/Info.plist --outdir /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app -- /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/Info.plist
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PkgInfo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/PkgInfo /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app
+
+CopyAndPreserveArchs /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/YasnoUITests-Runner (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /Applications/Xcode_16.4.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/lipo /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Xcode/Agents/XCTRunner.app/XCTRunner -output /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/YasnoUITests-Runner -extract x86_64
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/libXCTestSwiftSupport.dylib /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/XCUnit.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCUnit.framework /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/XCUIAutomation.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/XCTestSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/XCTestCore.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/XCTest.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/XCTAutomationSupport.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+Copy /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks/Testing.framework /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -exclude Headers -exclude PrivateHeaders -exclude Modules -exclude \*.tbd -resolve-src-symlinks /Applications/Xcode_16.4.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/Frameworks
+
+CodeSign /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest
+
+CodeSign /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app
+/Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app: replacing existing signature
+
+RegisterExecutionPolicyException /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    builtin-RegisterExecutionPolicyException /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest
+
+Touch /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest (in target 'YasnoUITests' from project 'Yasno')
+    cd /Users/runner/work/yasno-calendar/yasno-calendar
+    /usr/bin/touch -c /Users/runner/work/yasno-calendar/yasno-calendar/build/sim/Build/Products/Debug-iphonesimulator/YasnoUITests-Runner.app/PlugIns/YasnoUITests.xctest
+
+** TEST BUILD SUCCEEDED **
+

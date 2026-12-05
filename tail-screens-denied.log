@@ -1,0 +1,46 @@
+Command line invocation:
+    /Applications/Xcode_16.4.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project Yasno.xcodeproj -scheme Yasno -configuration Debug -destination id=C15FAC2A-CB46-4F16-B882-3970BD44CFAD -derivedDataPath build/sim -parallel-testing-enabled NO "-only-testing:YasnoUITests/CalendarScreenTests/testDeniedScreen" -resultBundlePath /Users/runner/work/yasno-calendar/yasno-calendar/build/screens.wGJ6fL/denied.xcresult
+
+Writing result bundle at path:
+	/Users/runner/work/yasno-calendar/yasno-calendar/build/screens.wGJ6fL/denied.xcresult
+
+2026-12-05 18:11:05.808297+0000 YasnoUITests-Runner[22372:70712] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-05 18:11:05.816420+0000 YasnoUITests-Runner[22372:70712] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-05 18:11:19.755.
+Test Suite 'YasnoUITests.xctest' started at 2026-12-05 18:11:19.757.
+Test Suite 'CalendarScreenTests' started at 2026-12-05 18:11:19.758.
+Test Case '-[YasnoUITests.CalendarScreenTests testDeniedScreen]' started.
+    t =     0.00s Start Test at 2026-12-05 18:11:19.764
+    t =     0.03s Set Up
+    t =     0.16s     Open ru.yasno.calendar
+    t =     0.17s         Launch ru.yasno.calendar
+    t =     8.92s             Setting up automation session
+    t =    11.99s             Wait for ru.yasno.calendar to idle
+    t =    15.17s Waiting 4.0s for "Открыть настройки" Button to exist
+    t =    16.22s     Checking `Expect predicate `existsNoRetry == 1` for object "Открыть настройки" Button`
+    t =    16.23s         Checking existence of `"Открыть настройки" Button`
+    t =    16.38s Waiting 15.0s for "Открыть настройки" Button to exist
+    t =    17.45s     Checking `Expect predicate `existsNoRetry == 1` for object "Открыть настройки" Button`
+    t =    17.45s         Checking existence of `"Открыть настройки" Button`
+    t =    17.53s Checking existence of `"new-event" Button`
+    t =    17.60s Find the Target Application 'ru.yasno.calendar'
+    t =    18.04s Added attachment named 'access-denied'
+    t =    18.04s Tear Down
+Test Case '-[YasnoUITests.CalendarScreenTests testDeniedScreen]' passed (19.165 seconds).
+Test Suite 'CalendarScreenTests' passed at 2026-12-05 18:11:38.927.
+	 Executed 1 test, with 0 failures (0 unexpected) in 19.165 (19.168) seconds
+Test Suite 'YasnoUITests.xctest' passed at 2026-12-05 18:11:38.930.
+	 Executed 1 test, with 0 failures (0 unexpected) in 19.165 (19.173) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 18:11:38.931.
+	 Executed 1 test, with 0 failures (0 unexpected) in 19.165 (19.177) seconds
+2026-12-05 18:11:39.429 xcodebuild[21934:69452] [MT] IDETestOperationsObserverDebug: 42.556 elapsed -- Testing started completed.
+2026-12-05 18:11:39.429 xcodebuild[21934:69452] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 18:11:39.429 xcodebuild[21934:69452] [MT] IDETestOperationsObserverDebug: 42.556 sec, +42.556 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/yasno-calendar/yasno-calendar/build/screens.wGJ6fL/denied.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

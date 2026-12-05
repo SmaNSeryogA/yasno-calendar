@@ -1,0 +1,160 @@
+Test Case '-[YasnoTests.TasksCountdownTests testGroupingAtMidnightAndOrderingWithinToday]' started.
+Test Case '-[YasnoTests.TasksCountdownTests testGroupingAtMidnightAndOrderingWithinToday]' passed (0.003 seconds).
+Test Case '-[YasnoTests.TasksCountdownTests testInvalidNotesAndUnknownVersionsAreIgnored]' started.
+Test Case '-[YasnoTests.TasksCountdownTests testInvalidNotesAndUnknownVersionsAreIgnored]' passed (0.014 seconds).
+Test Case '-[YasnoTests.TasksCountdownTests testMetadataRoundTripWithAdditionalNoteText]' started.
+Test Case '-[YasnoTests.TasksCountdownTests testMetadataRoundTripWithAdditionalNoteText]' passed (0.005 seconds).
+Test Case '-[YasnoTests.TasksCountdownTests testRepeatAdvancesAndOneOffMovesToArchive]' started.
+Test Case '-[YasnoTests.TasksCountdownTests testRepeatAdvancesAndOneOffMovesToArchive]' passed (0.003 seconds).
+Test Case '-[YasnoTests.TasksCountdownTests testSpringDayAndMidnight]' started.
+Test Case '-[YasnoTests.TasksCountdownTests testSpringDayAndMidnight]' passed (0.002 seconds).
+Test Case '-[YasnoTests.TasksCountdownTests testTheSameInstantsUseTheReadersTimeZone]' started.
+Test Case '-[YasnoTests.TasksCountdownTests testTheSameInstantsUseTheReadersTimeZone]' passed (0.003 seconds).
+Test Suite 'TasksCountdownTests' passed at 2026-12-05 17:58:57.823.
+	 Executed 11 tests, with 0 failures (0 unexpected) in 0.625 (0.635) seconds
+Test Suite 'ThemeContrastTests' started at 2026-12-05 17:58:57.824.
+Test Case '-[YasnoTests.ThemeContrastTests testAllPalettesMeetWCAGTextContrastInBothModes]' started.
+Test Case '-[YasnoTests.ThemeContrastTests testAllPalettesMeetWCAGTextContrastInBothModes]' passed (0.004 seconds).
+Test Case '-[YasnoTests.ThemeContrastTests testContrastEndpointsAndEqualColors]' started.
+Test Case '-[YasnoTests.ThemeContrastTests testContrastEndpointsAndEqualColors]' passed (0.002 seconds).
+Test Suite 'ThemeContrastTests' passed at 2026-12-05 17:58:57.833.
+	 Executed 2 tests, with 0 failures (0 unexpected) in 0.007 (0.008) seconds
+Test Suite 'TodaySnapshotTests' started at 2026-12-05 17:58:57.833.
+Test Case '-[YasnoTests.TodaySnapshotTests testAllDayThenOngoingThenNearestFutureEvent]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testAllDayThenOngoingThenNearestFutureEvent]' passed (0.004 seconds).
+Test Case '-[YasnoTests.TodaySnapshotTests testEmptyDay]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testEmptyDay]' passed (0.002 seconds).
+Test Case '-[YasnoTests.TodaySnapshotTests testEqualTimesHaveAStableOrder]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testEqualTimesHaveAStableOrder]' passed (0.002 seconds).
+Test Case '-[YasnoTests.TodaySnapshotTests testFinishedEventsDisappearAtTheirEnd]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testFinishedEventsDisappearAtTheirEnd]' passed (0.002 seconds).
+Test Case '-[YasnoTests.TodaySnapshotTests testInvalidJSONThrows]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testInvalidJSONThrows]' passed (0.005 seconds).
+Test Case '-[YasnoTests.TodaySnapshotTests testJSONRoundTripPreservesDatesAndCalendarColor]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testJSONRoundTripPreservesDatesAndCalendarColor]' passed (0.010 seconds).
+Test Case '-[YasnoTests.TodaySnapshotTests testOvernightEventAndNextDayBoundary]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testOvernightEventAndNextDayBoundary]' passed (0.002 seconds).
+Test Case '-[YasnoTests.TodaySnapshotTests testPreviousSnapshotExpiresEvenIfEventContinues]' started.
+Test Case '-[YasnoTests.TodaySnapshotTests testPreviousSnapshotExpiresEvenIfEventContinues]' passed (0.002 seconds).
+Test Suite 'TodaySnapshotTests' passed at 2026-12-05 17:58:59.102.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.030 (1.268) seconds
+Test Suite 'WidgetCalendarTests' started at 2026-12-05 17:58:59.102.
+Test Case '-[YasnoTests.WidgetCalendarTests testCountdownKeepsLookingDuringAnAllDayHoliday]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testCountdownKeepsLookingDuringAnAllDayHoliday]' passed (0.024 seconds).
+Test Case '-[YasnoTests.WidgetCalendarTests testDayDotsAndWeekColumnsUseExclusiveEndAndCarryOver]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testDayDotsAndWeekColumnsUseExclusiveEndAndCarryOver]' passed (0.003 seconds).
+Test Case '-[YasnoTests.WidgetCalendarTests testFourWeekFebruaryAndMonthPagingFromLastDay]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testFourWeekFebruaryAndMonthPagingFromLastDay]' passed (0.003 seconds).
+Test Case '-[YasnoTests.WidgetCalendarTests testMiniMonthHasThreeMondayToSundayWeeksAcrossNewYear]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testMiniMonthHasThreeMondayToSundayWeeksAcrossNewYear]' passed (0.003 seconds).
+Test Case '-[YasnoTests.WidgetCalendarTests testMonthGridsIncludeLeapDayAndSixthRow]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testMonthGridsIncludeLeapDayAndSixthRow]' passed (0.003 seconds).
+Test Case '-[YasnoTests.WidgetCalendarTests testThreeNearestIncludeHolidayAndIgnoreEndedEvents]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testThreeNearestIncludeHolidayAndIgnoreEndedEvents]' passed (0.002 seconds).
+Test Case '-[YasnoTests.WidgetCalendarTests testTimelineIncludesStartEndAndLocalMidnightWithoutDuplicates]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testTimelineIncludesStartEndAndLocalMidnightWithoutDuplicates]' passed (0.003 seconds).
+Test Case '-[YasnoTests.WidgetCalendarTests testWeekAcrossDSTEndsOnLocalSunday]' started.
+Test Case '-[YasnoTests.WidgetCalendarTests testWeekAcrossDSTEndsOnLocalSunday]' passed (0.002 seconds).
+Test Suite 'WidgetCalendarTests' passed at 2026-12-05 17:58:59.452.
+	 Executed 8 tests, with 0 failures (0 unexpected) in 0.043 (0.349) seconds
+Test Suite 'WidgetImageTests' started at 2026-12-05 17:58:59.453.
+Test Case '-[YasnoTests.WidgetImageTests testWidgetFaces]' started.
+IOSurfaceClientSetSurfaceNotify failed e00002c7
+2026-12-05 17:58:59.551084+0000 Yasno[6790:26887] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-05 17:58:59.551426+0000 Yasno[6790:26887] Errors found! Invalidating cache...
+2026-12-05 17:59:00.057032+0000 Yasno[6790:26887] fopen failed for data file: errno = 2 (No such file or directory)
+2026-12-05 17:59:00.057452+0000 Yasno[6790:26887] Errors found! Invalidating cache...
+2026-12-05 17:59:00.096899+0000 Yasno[6790:26887] [error] building pipeline plane_color-cea14ge2ba4 took 0.546497 seconds
+2026-12-05 17:59:01.152198+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:01.321198+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:01.621421+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:01.624466+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:01.827228+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:01.834903+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:01.890037+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:03.075753+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:03.113066+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+2026-12-05 17:59:03.116012+0000 Yasno[6790:26016] [Metadata] Failed to load metadata from XPC cache, falling back to the static cache
+Test Case '-[YasnoTests.WidgetImageTests testWidgetFaces]' passed (3.992 seconds).
+Test Suite 'WidgetImageTests' passed at 2026-12-05 17:59:03.446.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.992 (3.993) seconds
+Test Suite 'YasnoTests.xctest' passed at 2026-12-05 17:59:03.447.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 6.658 (9.359) seconds
+Test Suite 'All tests' passed at 2026-12-05 17:59:03.448.
+	 Executed 50 tests, with 0 failures (0 unexpected) in 6.658 (9.361) seconds
+2026-12-05 17:59:09.135325+0000 YasnoUITests-Runner[7212:27714] [UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-05 17:59:09.143319+0000 YasnoUITests-Runner[7212:27714] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'Selected tests' started at 2026-12-05 17:59:34.578.
+Test Suite 'YasnoUITests.xctest' started at 2026-12-05 17:59:34.580.
+Test Suite 'CalendarScreenTests' started at 2026-12-05 17:59:34.582.
+Test Case '-[YasnoUITests.CalendarScreenTests testNavigationAndSettings]' started.
+    t =     0.00s Start Test at 2026-12-05 17:59:34.584
+    t =     0.80s Set Up
+    t =     0.80s     Open ru.yasno.calendar
+    t =     0.80s         Launch ru.yasno.calendar
+    t =     4.46s             Setting up automation session
+    t =     8.43s             Wait for ru.yasno.calendar to idle
+    t =    12.42s Waiting 15.0s for "Календарь" Button to exist
+    t =    13.47s     Checking `Expect predicate `existsNoRetry == 1` for object "Календарь" Button`
+    t =    13.47s         Checking existence of `"Календарь" Button`
+    t =    13.87s Tap "Задачи" Button
+    t =    13.87s     Wait for ru.yasno.calendar to idle
+    t =    13.89s     Find the "Задачи" Button
+    t =    14.41s     Check for interrupting elements affecting "Задачи" Button
+    t =    14.73s     Synthesize event
+    t =    15.35s     Wait for ru.yasno.calendar to idle
+    t =    17.31s Checking `Expect predicate `isSelected == 1` for object "Задачи" Button`
+    t =    17.31s     Find the "Задачи" Button
+    t =    18.01s Tap "Отсчёты" Button
+    t =    18.01s     Wait for ru.yasno.calendar to idle
+    t =    18.02s     Find the "Отсчёты" Button
+    t =    18.57s     Check for interrupting elements affecting "hourglass" Button
+    t =    18.82s     Synthesize event
+    t =    19.20s     Wait for ru.yasno.calendar to idle
+    t =    20.89s Checking `Expect predicate `isSelected == 1` for object "Отсчёты" Button`
+    t =    20.89s     Find the "Отсчёты" Button
+    t =    21.02s Tap "Календарь" Button
+    t =    21.02s     Wait for ru.yasno.calendar to idle
+    t =    21.04s     Find the "Календарь" Button
+    t =    21.15s     Check for interrupting elements affecting "calendar" Button
+    t =    21.27s     Synthesize event
+    t =    21.91s     Wait for ru.yasno.calendar to idle
+    t =    22.47s Checking existence of `"Общая папка" StaticText`
+    t =    23.28s Tap "Настройки" Button
+    t =    23.29s     Wait for ru.yasno.calendar to idle
+    t =    23.29s     Find the "Настройки" Button
+    t =    23.56s     Check for interrupting elements affecting "gearshape" Button
+    t =    23.64s     Synthesize event
+    t =    24.08s     Wait for ru.yasno.calendar to idle
+    t =    26.25s Waiting 10.0s for "Настройки" NavigationBar to exist
+    t =    27.36s     Checking `Expect predicate `existsNoRetry == 1` for object "Настройки" NavigationBar`
+    t =    27.36s         Checking existence of `"Настройки" NavigationBar`
+    t =    28.02s Checking existence of `"Палитра" Button`
+    t =    28.31s Tap "Готово" Button
+    t =    28.31s     Wait for ru.yasno.calendar to idle
+    t =    28.31s     Find the "Готово" Button
+    t =    29.02s     Check for interrupting elements affecting "Готово" Button
+    t =    29.44s     Synthesize event
+    t =    29.92s     Wait for ru.yasno.calendar to idle
+    t =    30.51s Waiting 10.0s for "Календарь" Button to exist
+    t =    31.54s     Checking `Expect predicate `existsNoRetry == 1` for object "Календарь" Button`
+    t =    31.54s         Checking existence of `"Календарь" Button`
+    t =    31.59s Tear Down
+Test Case '-[YasnoUITests.CalendarScreenTests testNavigationAndSettings]' passed (42.651 seconds).
+Test Suite 'CalendarScreenTests' passed at 2026-12-05 18:00:17.234.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.651 (42.653) seconds
+Test Suite 'YasnoUITests.xctest' passed at 2026-12-05 18:00:17.235.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.651 (42.655) seconds
+Test Suite 'Selected tests' passed at 2026-12-05 18:00:17.237.
+	 Executed 1 test, with 0 failures (0 unexpected) in 42.651 (42.659) seconds
+2026-12-05 18:00:19.019 xcodebuild[4542:17182] [MT] IDETestOperationsObserverDebug: 299.054 elapsed -- Testing started completed.
+2026-12-05 18:00:19.021 xcodebuild[4542:17182] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-05 18:00:19.021 xcodebuild[4542:17182] [MT] IDETestOperationsObserverDebug: 299.054 sec, +299.054 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/yasno-calendar/yasno-calendar/build/tests.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
