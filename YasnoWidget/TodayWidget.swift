@@ -16,7 +16,7 @@ extension YasnoCalendarWidget {
                 .environment(\.locale, CalendarStyle.russian)
                 .containerBackground(.background, for: .widget)
         }
-        .configurationDisplayName(kind.name)
+        .configurationDisplayName(Text(kind.name))
         .description(Text(kind.details))
         .supportedFamilies(kind.families)
     }
