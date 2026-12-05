@@ -7,6 +7,23 @@ final class CalendarModel: ObservableObject {
     let source = EventKitStorage()
     var repository: EventRepository { EventRepository(storage: source) }
 
+    #if DEBUG && targetEnvironment(simulator)
+    private var checkedTestCalendar = false
+
+    private func prepareSimulatorCalendar() throws {
+        guard !checkedTestCalendar, status == .fullAccess,
+              ProcessInfo.processInfo.environment["YASNO_CALENDAR_UI_TEST"] == "1" else { return }
+        checkedTestCalendar = true
+        guard source.calendars.allSatisfy({ !$0.writable }) else { return }
+        let store = source.store
+        guard let local = store.sources.first(where: { $0.sourceType == .local }) else { throw CalendarFailure.calendar }
+        let calendar = EKCalendar(for: .event, eventStore: store)
+        calendar.source = local
+        calendar.title = "Планы"
+        try store.saveCalendar(calendar, commit: true)
+    }
+    #endif
+
     @Published private(set) var status = EKEventStore.authorizationStatus(for: .event)
     @Published private(set) var byDay: [Date: [CalendarEvent]] = [:]
     @Published private(set) var calendars: [EventCalendar] = []
@@ -64,9 +81,17 @@ final class CalendarModel: ObservableObject {
 
     func refresh(days: [Date]) {
         status = EKEventStore.authorizationStatus(for: .event)
+        issue = nil
+        #if DEBUG && targetEnvironment(simulator)
+        do {
+            try prepareSimulatorCalendar()
+        } catch {
+            CalendarLog.error("Создание календаря для UI-теста", error)
+            issue = "Не удалось создать календарь на симуляторе."
+        }
+        #endif
         calendars = status == .fullAccess ? source.calendars : []
         load(days: days)
-        issue = nil
         let url = SnapshotFile.url
         hasContainer = url != nil
         defer { WidgetCenter.shared.reloadAllTimelines() }

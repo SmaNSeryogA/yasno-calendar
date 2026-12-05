@@ -145,7 +145,7 @@ struct TodayView: View {
             VStack(spacing: 8) {
                 if !expanded {
                     ScrollView {
-                        MonthGrid(days: days, selected: selected, events: model.byDay,
+                        MonthGrid(days: layout.days(for: selected, mode: .month, count: 7), selected: selected, events: model.byDay,
                                   availableHeight: geometry.size.height - drawerHeight - 8,
                                   open: { sheet = .event($0) }, select: { selected = $0 }, create: { sheet = .new($0) })
                     }

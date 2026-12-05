@@ -9,6 +9,7 @@ final class CalendarScreenTests: XCTestCase {
         throw XCTSkip("Тестовые события создаются только на симуляторе.")
         #endif
         app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
+        app.launchEnvironment["YASNO_CALENDAR_UI_TEST"] = "1"
         app.launch()
     }
 
@@ -30,6 +31,9 @@ final class CalendarScreenTests: XCTestCase {
         XCTAssertTrue(app.buttons["Месяц"].isSelected)
         XCTAssertTrue(eventButton("Выставка").waitForExistence(timeout: 10))
         capture("month-" + appearance)
+        eventButton("Выставка").tap()
+        XCTAssertTrue(app.buttons["Изменить событие"].waitForExistence(timeout: 10))
+        app.buttons["Закрыть"].tap()
 
         if appearance == "light" {
             app.pinch(withScale: 1.6, velocity: 1.2)
