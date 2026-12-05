@@ -49,6 +49,7 @@ jobs:
             -parallel-testing-enabled NO -resultBundlePath build/tests.xcresult 2>&1 | tee logs/tests.log
 
       - name: Скриншоты календаря и формы
+        continue-on-error: true
         run: |
           bash scripts/ci/screenshots.sh "${{ steps.sim.outputs.udid }}" \
             build/sim/Build/Products/Debug-iphonesimulator/Yasno.app ci-out/screens
