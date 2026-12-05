@@ -2,6 +2,14 @@ import SwiftUI
 import WidgetKit
 
 @main
+struct YasnoWidgetBundle: WidgetBundle {
+    var body: some Widget {
+        TodayWidget()
+        TasksWidget()
+        CountdownWidget()
+    }
+}
+
 struct TodayWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "YasnoToday", provider: TodayProvider()) { entry in
