@@ -47,7 +47,8 @@ struct TodayView: View {
             let format = Date.FormatStyle.dateTime.locale(CalendarStyle.russian).day().month(.abbreviated)
             return days[0].formatted(format) + " – " + last.formatted(format)
         }
-        return selected.formatted(.dateTime.locale(CalendarStyle.russian).weekday(.wide).day().month(.wide)).capitalized
+        let text = selected.formatted(.dateTime.locale(CalendarStyle.russian).weekday(.wide).day().month(.wide))
+        return text.prefix(1).uppercased() + text.dropFirst()  // «Суббота, 5 декабря», не «5 Декабря»
     }
 
     var body: some View {
