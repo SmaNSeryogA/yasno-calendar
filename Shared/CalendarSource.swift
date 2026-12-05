@@ -5,16 +5,20 @@ enum CalendarSource {
     static func snapshot(from store: EKEventStore, at now: Date) -> TodaySnapshot {
         let calendar = Calendar.current
         let day = calendar.dateInterval(of: .day, for: now)!
-        let predicate = store.predicateForEvents(withStart: day.start, end: day.end, calendars: nil)
-        let events = store.events(matching: predicate).compactMap { event -> TodayEvent? in
+        let events = Self.events(from: store, in: day)
+        return TodaySnapshot(date: day.start, events: events.sorted(by: TodayEvent.precedes), writtenAt: now)
+    }
+
+    static func events(from store: EKEventStore, in interval: DateInterval) -> [TodayEvent] {
+        let predicate = store.predicateForEvents(withStart: interval.start, end: interval.end, calendars: nil)
+        return store.events(matching: predicate).compactMap { event -> TodayEvent? in
             guard let start = event.startDate, let end = event.endDate,
-                  start < day.end, end > day.start || start == day.start else { return nil }
+                  start < interval.end, end > interval.start || start == interval.start else { return nil }
             let title = event.title?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             return TodayEvent(title: title.isEmpty ? "Без названия" : title,
                               start: start, end: end, allDay: event.isAllDay,
                               colorHex: hexColor(event.calendar.cgColor))
         }
-        return TodaySnapshot(date: day.start, events: events.sorted(by: TodayEvent.precedes), writtenAt: now)
     }
 
     private static func hexColor(_ cgColor: CGColor?) -> String {

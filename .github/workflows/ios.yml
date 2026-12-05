@@ -52,6 +52,12 @@ jobs:
           bash scripts/ci/screenshots.sh "${{ steps.sim.outputs.udid }}" \
             build/sim/Build/Products/Debug-iphonesimulator/Yasno.app ci-out/screens
 
+      - name: PNG виджетов из тестов
+        run: |
+          xcrun xcresulttool export attachments --path build/tests.xcresult \
+            --test-id 'WidgetImageTests/testWidgetFaces()' --output-path ci-out/screens/widgets
+          test -n "$(find ci-out/screens/widgets -name '*.png' -print -quit)"
+
       - name: IPA для установки
         run: bash scripts/ci/unsigned_ipa.sh ci-out
 

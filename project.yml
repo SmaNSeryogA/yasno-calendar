@@ -10,6 +10,12 @@ settings:
     SUPPORTS_MACCATALYST: NO
     MARKETING_VERSION: "0.1"
     CURRENT_PROJECT_VERSION: "1"
+targetTemplates:
+  WidgetTestSources:
+    sources:
+      - Shared/CalendarStyle.swift
+      - Shared/Widgets/WidgetCalendar.swift
+      - YasnoWidget/Presentation
 targets:
   Yasno:
     type: application
@@ -37,6 +43,7 @@ targets:
         APPLICATION_EXTENSION_API_ONLY: YES
         SKIP_INSTALL: YES
   YasnoTests:
+    templates: [WidgetTestSources]
     type: bundle.unit-test
     platform: iOS
     sources: [YasnoTests, Shared/TodaySnapshot.swift]
