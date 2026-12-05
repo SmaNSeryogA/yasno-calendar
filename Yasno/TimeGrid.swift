@@ -145,10 +145,18 @@ struct TimeGrid: View {
                         if !compact {
                             Text(CalendarStyle.time(slot.event.draft.start)).font(.caption2.monospacedDigit())
                         }
-                        Text(slot.event.title)
-                            .font(compact ? .system(size: 10, weight: .semibold) : .caption.weight(.semibold))
-                            .lineLimit(compact ? lines : max(2, lines - 1))
-                            .minimumScaleFactor(compact ? 0.85 : 1)
+                        if compact {
+                            // Слово на строку и ужатие под ширину: иначе узкая колонка рвёт слова по буквам.
+                            ForEach(Array(slot.event.title.split(separator: " ").prefix(lines).enumerated()), id: \.offset) { _, word in
+                                Text(String(word))
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .lineLimit(1).minimumScaleFactor(0.5)
+                            }
+                        } else {
+                            Text(slot.event.title)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(max(2, lines - 1))
+                        }
                     }
                     .padding(.horizontal, compact ? 2 : 3).padding(.top, 2)
                     .frame(width: width - 2, height: max(44, bottom - top - 1), alignment: .topLeading)
