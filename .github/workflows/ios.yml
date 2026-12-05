@@ -1,7 +1,7 @@
 name: Сборка Ясно
 on:
   push:
-    branches: [main]
+    branches: [main, 'feat-*']
 
 concurrency:
   group: ios-${{ github.ref }}
