@@ -1,0 +1,23 @@
+{
+  "sourceLanguage": "ru",
+  "strings": {
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock your calendar with Face ID."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разблокирует календарь по Face ID."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

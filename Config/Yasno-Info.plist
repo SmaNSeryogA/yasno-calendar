@@ -28,6 +28,8 @@
 	<string>Ясно показывает ваши календари и сохраняет в них события, а отсчёты — в календаре «Важные даты». Виджеты показывают ваши планы.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Ясно показывает события из ваших календарей на iPhone.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Разблокирует календарь по Face ID.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
