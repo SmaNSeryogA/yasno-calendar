@@ -1,7 +1,19 @@
 import SwiftUI
+import UIKit
 
 enum CalendarStyle {
-    static let accent = Color(red: 0.14, green: 0.45, blue: 0.40)
+    static let accent = adaptive(0x494F60, 0xC4C9DB)
+    static let onAccent = adaptive(0xFFFFFF, 0x242637)
+    static let canvas = adaptive(0xF5F5F6, 0x202126)
+    static let card = adaptive(0xFFFFFF, 0x292B31)
+
+    private static func adaptive(_ light: Int, _ dark: Int) -> Color {
+        Color(uiColor: UIColor { traits in
+            let rgb = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat((rgb >> 16) & 255) / 255, green: CGFloat((rgb >> 8) & 255) / 255,
+                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        })
+    }
     static let russian = Locale(identifier: "ru_RU")
 
     static func time(_ date: Date) -> String {

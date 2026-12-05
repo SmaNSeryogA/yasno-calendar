@@ -23,7 +23,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Ясно читает события на сегодня, чтобы показать их в приложении и виджете.</string>
+	<string>Ясно показывает ваши календари и сохраняет в них события. Виджет показывает планы на сегодня.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Ясно показывает события из ваших календарей на iPhone.</string>
 	<key>UIApplicationSceneManifest</key>

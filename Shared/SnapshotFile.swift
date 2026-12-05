@@ -13,8 +13,8 @@ enum SnapshotFile {
     static func remove(at url: URL) throws {
         do {
             try FileManager.default.removeItem(at: url)
-        } catch CocoaError.fileNoSuchFile {
-            // При первом запуске снимка ещё нет.
+        } catch let error as CocoaError where error.code == .fileNoSuchFile {
+            CalendarLog.missingSnapshot(error)
         }
     }
 }

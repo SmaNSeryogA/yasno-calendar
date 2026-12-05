@@ -32,9 +32,6 @@ private struct TodayWidgetView: View {
             case .openApp:
                 Text("Откройте Ясно, чтобы показать события")
                     .font(.caption)
-            case .noContainer:
-                Text("Нет доступа к общей папке")
-                    .font(.caption)
             case let .snapshot(snapshot, direct):
                 let events = Array(snapshot.upcoming(at: entry.date).prefix(onLockScreen ? 1 : 3))
                 if events.isEmpty {

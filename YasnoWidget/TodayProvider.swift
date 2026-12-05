@@ -4,7 +4,6 @@ import WidgetKit
 enum TodayContent {
     case snapshot(TodaySnapshot, direct: Bool)
     case openApp
-    case noContainer
 }
 
 struct TodayEntry: TimelineEntry {
@@ -41,32 +40,25 @@ struct TodayProvider: TimelineProvider {
             }
         }
         // Даже если система отложит запрос нового таймлайна, вчерашних названий уже не будет.
-        let nextDay: TodayContent
-        switch content {
-        case .noContainer: nextDay = .noContainer
-        default: nextDay = .openApp
-        }
-        entries.append(TodayEntry(date: midnight, content: nextDay))
+        entries.append(TodayEntry(date: midnight, content: .openApp))
         completion(Timeline(entries: entries, policy: .after(refresh)))
     }
 
     private func load(at now: Date) -> TodayContent {
-        if let url = SnapshotFile.url {
+        let access = EKEventStore.authorizationStatus(for: .event)
+        guard access == .fullAccess || access == .notDetermined else { return .openApp }
+        if let url = SnapshotFile.url, FileManager.default.fileExists(atPath: url.path) {
             do {
                 let snapshot = try SnapshotFile.read(at: url)
-                guard Calendar.current.isDate(snapshot.date, inSameDayAs: now) else { return .openApp }
-                return .snapshot(snapshot, direct: false)
-            } catch CocoaError.fileReadNoPermission {
-                return directRead(at: now)
+                let age = now.timeIntervalSince(snapshot.writtenAt)
+                if Calendar.current.isDate(snapshot.date, inSameDayAs: now), (0..<900).contains(age) {
+                    return .snapshot(snapshot, direct: false)
+                }
             } catch {
-                return .openApp
+                CalendarLog.error("Чтение снимка виджета", error)
             }
         }
-        return directRead(at: now)
-    }
-
-    private func directRead(at now: Date) -> TodayContent {
-        guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else { return .noContainer }
+        guard access == .fullAccess else { return .openApp }
         return .snapshot(CalendarSource.snapshot(from: EKEventStore(), at: now), direct: true)
     }
 }

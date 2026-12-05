@@ -17,7 +17,7 @@ enum CalendarSource {
         return TodaySnapshot(date: day.start, events: events.sorted(by: TodayEvent.precedes), writtenAt: now)
     }
 
-    private static func hexColor(_ cgColor: CGColor?) -> String {
+    static func hexColor(_ cgColor: CGColor?) -> String {
         guard let cgColor else { return "#24675D" }
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         guard UIColor(cgColor: cgColor).getRed(&r, green: &g, blue: &b, alpha: &a) else { return "#24675D" }
