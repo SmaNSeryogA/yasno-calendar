@@ -18,7 +18,10 @@ final class CalendarScreenTests: XCTestCase {
         XCTAssertTrue(tabs["Календарь"].waitForExistence(timeout: 15))
         for title in ["Задачи", "Отсчёты"] {
             tabs[title].tap()
-            XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 10))
+            // Системный запрос доступа к «Напоминаниям» может закрыть заголовок; проверяем выбранную вкладку.
+            let selected = NSPredicate(format: "isSelected == true")
+            expectation(for: selected, evaluatedWith: tabs[title])
+            waitForExpectations(timeout: 10)
         }
         tabs["Календарь"].tap()
         XCTAssertFalse(app.staticTexts["Общая папка"].exists)
