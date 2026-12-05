@@ -159,6 +159,8 @@ struct TimeGrid: View {
                         }
                     }
                     .padding(.horizontal, compact ? 2 : 3).padding(.top, 2)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("\(slot.event.title), \(CalendarStyle.time(slot.event.draft.start))")
                     .frame(width: width - 2, height: max(44, bottom - top - 1), alignment: .topLeading)
                     .clipped()
                     .foregroundStyle(chip.text.color)
